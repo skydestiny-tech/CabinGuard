@@ -1,0 +1,113 @@
+# Every push: run the shared tests on three platforms, build the Android app, the Windows desktop app
+# and the web app, and publish the web app to GitHub Pages.
+#
+# One-time setup for the web demo: repository Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Shared tests (JVM, Android, Wasm)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - name: commonTest on the JVM, as Android unit tests and on Kotlin/Wasm (Node.js)
+        run: ./gradlew :shared:jvmTest :shared:testDebugUnitTest :shared:wasmJsNodeTest --stacktrace
+      - name: Test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: shared/build/reports/tests
+          if-no-files-found: ignore
+
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - run: ./gradlew :composeApp:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CabinGuard-android
+          path: composeApp/build/outputs/apk/debug/*.apk
+
+  desktop:
+    name: Windows desktop app
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Runnable jar (needs Java 17+ to start)
+        run: ./gradlew :composeApp:packageUberJarForCurrentOS --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CabinGuard-windows-jar
+          path: composeApp/build/compose/jars/*.jar
+      - name: Installer (bundles its own Java)
+        continue-on-error: true
+        run: ./gradlew :composeApp:packageMsi --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CabinGuard-windows-installer
+          path: composeApp/build/compose/binaries/main/msi/*.msi
+          if-no-files-found: ignore
+
+  web:
+    name: Web app (Kotlin/Wasm)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - run: ./gradlew :composeApp:wasmJsBrowserDistribution --stacktrace
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: composeApp/build/dist/wasmJs/productionExecutable
+
+  pages:
+    name: Publish web demo
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [test, web]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
