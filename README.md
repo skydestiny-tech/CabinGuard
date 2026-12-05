@@ -12,8 +12,9 @@ phone, an evacuation planner and the arrival report. A scripted, deterministic s
 > **Concept prototype.** CabinGuard is not connected to any aircraft system and is not certified. All thresholds and
 > timings are demo values. Real crews follow their airline's procedures.
 
-**Try it:** web demo at `https://YOUR-GITHUB-NAME.github.io/CabinGuard/` (Chrome, Edge, Firefox, or Safari 18.2+;
-iPhone works too). Android APK and Windows app: the latest run under **Actions → Build → Artifacts**.
+**Try it:** web demo at **https://skydestiny-tech.github.io/CabinGuard/** (Chrome, Edge, Firefox, or Safari 18.2+;
+iPhone works too). Android APK and Windows installer: the latest run under
+[Actions → Build](https://github.com/skydestiny-tech/CabinGuard/actions/workflows/build.yml) → Artifacts.
 
 ---
 
@@ -122,7 +123,9 @@ Every push runs `.github/workflows/build.yml`: the shared tests on the JVM, as A
 in Node.js; the Android APK; a Windows jar and installer; and the web app, published to GitHub Pages. To turn the web
 demo on once: **Settings → Pages → Source: GitHub Actions**.
 
-The UI follows the system language: English, or Chinese (`values-zh`).
+The UI follows the system language: English, or Chinese (`values-zh`). The browser build has no Chinese font of its
+own, so the app bundles Noto Sans SC cut down to the 604 characters it can show (about 260 KB per weight,
+`tools/subset_font.py`; SIL Open Font License, see `licenses/`).
 
 ## Project structure
 

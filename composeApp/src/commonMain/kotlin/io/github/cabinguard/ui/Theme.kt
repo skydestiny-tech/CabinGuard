@@ -1,9 +1,15 @@
 package io.github.cabinguard.ui
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import io.github.cabinguard.resources.*
+import org.jetbrains.compose.resources.Font
 import io.github.cabinguard.core.alerts.Severity
 import io.github.cabinguard.core.sensing.Activity
 
@@ -64,6 +70,28 @@ fun CabinGuardTheme(content: @Composable () -> Unit) {
             outline = CG.line,
             error = CG.warn,
         ),
+        typography = appTypography(),
         content = content,
+    )
+}
+
+/**
+ * Every style in one font family: Noto Sans SC, cut down to the characters the app can show.
+ * The browser build has no Chinese font of its own, so without it the Chinese UI would show empty boxes.
+ */
+@Composable
+private fun appTypography(): Typography {
+    val family = FontFamily(
+        Font(Res.font.noto_sans_sc_regular, FontWeight.Normal),
+        Font(Res.font.noto_sans_sc_bold, FontWeight.Bold),
+    )
+    fun TextStyle.f() = copy(fontFamily = family)
+    val b = Typography()
+    return Typography(
+        displayLarge = b.displayLarge.f(), displayMedium = b.displayMedium.f(), displaySmall = b.displaySmall.f(),
+        headlineLarge = b.headlineLarge.f(), headlineMedium = b.headlineMedium.f(), headlineSmall = b.headlineSmall.f(),
+        titleLarge = b.titleLarge.f(), titleMedium = b.titleMedium.f(), titleSmall = b.titleSmall.f(),
+        bodyLarge = b.bodyLarge.f(), bodyMedium = b.bodyMedium.f(), bodySmall = b.bodySmall.f(),
+        labelLarge = b.labelLarge.f(), labelMedium = b.labelMedium.f(), labelSmall = b.labelSmall.f(),
     )
 }
