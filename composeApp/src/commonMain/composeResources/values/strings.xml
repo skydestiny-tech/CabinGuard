@@ -316,7 +316,7 @@
     <string name="page_turbulence">Turbulence watch</string>
     <string name="page_report">Arrival report</string>
     <string name="page_lavatories">Lavatories</string>
-    <string name="page_doors">Doors and evacuation</string>
+    <string name="page_doors">Doors &amp; evacuation</string>
     <string name="page_climate">Cabin climate</string>
     <string name="page_hygiene">Hygiene</string>
     <string name="page_belongings">Belongings</string>
@@ -336,7 +336,7 @@
     <string name="show_on_twin">Show on the twin</string>
     <string name="try_it">Try it:</string>
     <string name="intro_title">One live safety picture of every seat, door and lavatory</string>
-    <string name="intro_body">Today the crew find problems by walking the aisle or waiting for a call button. CabinGuard combines the sensors a modern cabin can carry (seat belts, seat pads, lavatory radar, door switches, bins) with the passengers’ own phones, and tells the crew where to go first. Jump straight to a scene:</string>
+    <string name="intro_body">Today the crew find problems by walking the aisle or waiting for a call button. CabinGuard combines the sensors a modern cabin can carry (seat belts, seat pads, lavatory radar, door switches, bins) with the phones the passengers already carry, and tells the crew where to go first. Jump straight to a scene:</string>
     <string name="intro_hide">Hide this introduction</string>
     <string name="intro_watch">Watch ▶</string>
     <string name="intro_t1_k">Turbulence</string>
@@ -485,9 +485,9 @@
     <string name="lav_thresholds_note">A real system would use longer, configurable thresholds; these are shortened so the demo moves.</string>
     <string name="doors_title">Doors</string>
     <string name="doors_airborne_note">In flight every door must be armed. Tap a door to find it on the twin.</string>
-    <string name="doors_ground_note">An armed door deploys its slide when it is opened. CabinGuard mirrors each door’s armed state, checks it against the flight phase, and warns before an armed door is opened at the gate.</string>
+    <string name="doors_ground_note">An armed door deploys its slide when it is opened. CabinGuard mirrors the armed state of every door, checks it against the flight phase, and warns before an armed door is opened at the gate.</string>
     <string name="door_crew">Crew at %1$s</string>
-    <string name="climate_sub">Temperature and humidity from fixed zone sensors; cabin pressure from the barometers in passengers’ phones. Thresholds are demo values.</string>
+    <string name="climate_sub">Temperature and humidity from fixed zone sensors; cabin pressure from barometers in passenger phones. Thresholds are demo values.</string>
     <string name="climate_ok">Comfortable</string>
     <string name="climate_check">Check</string>
     <string name="climate_line">Humidity %1$s · CO2 %2$s ppm · %3$s people</string>
@@ -505,7 +505,7 @@
     <string name="meals_carts">Carts in the aisle</string>
     <string name="meals_trays">Tray tables down</string>
     <string name="meals_dnd">Do not disturb</string>
-    <string name="meals_note">Each cart is loaded from the orders of the rows it serves; the crew see the next rows’ orders as the cart moves.</string>
+    <string name="meals_note">Each cart is loaded from the orders of the rows it serves; the crew see the orders of the next rows as the cart moves.</string>
     <string name="blankets_sub">Requests from the app and the call button, grouped into one trip per galley. Sleeping passengers are found from the seat, not from a camera.</string>
     <string name="blankets_sleeping">%1$s asleep</string>
     <string name="blankets_none">Nobody asleep in this cabin.</string>

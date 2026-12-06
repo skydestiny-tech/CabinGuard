@@ -317,7 +317,7 @@ page_alerts|Crew alerts|乘务告警
 page_turbulence|Turbulence watch|颠簸监测
 page_report|Arrival report|到达交接单
 page_lavatories|Lavatories|洗手间
-page_doors|Doors and evacuation|舱门与撤离
+page_doors|Doors & evacuation|舱门与撤离
 page_climate|Cabin climate|客舱环境
 page_hygiene|Hygiene|卫生
 page_belongings|Belongings|随身物品
@@ -337,7 +337,7 @@ details|Details|详情
 show_on_twin|Show on the twin|在数字孪生上显示
 try_it|Try it:|试一试：
 intro_title|One live safety picture of every seat, door and lavatory|一张实时画面，看清每个座位、舱门和洗手间的安全状态
-intro_body|Today the crew find problems by walking the aisle or waiting for a call button. CabinGuard combines the sensors a modern cabin can carry (seat belts, seat pads, lavatory radar, door switches, bins) with the passengers’ own phones, and tells the crew where to go first. Jump straight to a scene:|现在乘务员要靠巡视过道或等乘客按呼叫铃才能发现问题。CabinGuard 把现代客舱可以装的传感器（安全带、座垫、洗手间雷达、舱门开关、行李架）和乘客自己的手机结合起来，告诉乘务员先去哪里。直接跳到某个场景：
+intro_body|Today the crew find problems by walking the aisle or waiting for a call button. CabinGuard combines the sensors a modern cabin can carry (seat belts, seat pads, lavatory radar, door switches, bins) with the phones the passengers already carry, and tells the crew where to go first. Jump straight to a scene:|现在乘务员要靠巡视过道或等乘客按呼叫铃才能发现问题。CabinGuard 把现代客舱可以装的传感器（安全带、座垫、洗手间雷达、舱门开关、行李架）和乘客自己的手机结合起来，告诉乘务员先去哪里。直接跳到某个场景：
 intro_hide|Hide this introduction|隐藏这段介绍
 intro_watch|Watch ▶|观看 ▶
 intro_t1_k|Turbulence|颠簸
@@ -486,9 +486,9 @@ lav_smoke|Smoke detector|烟雾探测器
 lav_thresholds_note|A real system would use longer, configurable thresholds; these are shortened so the demo moves.|真实系统会使用更长、可配置的阈值；这里缩短是为了让演示节奏快一些。
 doors_title|Doors|舱门
 doors_airborne_note|In flight every door must be armed. Tap a door to find it on the twin.|飞行中所有舱门都必须预位。点舱门可在数字孪生上找到它。
-doors_ground_note|An armed door deploys its slide when it is opened. CabinGuard mirrors each door’s armed state, checks it against the flight phase, and warns before an armed door is opened at the gate.|预位状态的舱门一打开就会弹出滑梯。CabinGuard 同步每个舱门的预位状态，与飞行阶段核对，并在登机口打开预位舱门之前发出警告。
+doors_ground_note|An armed door deploys its slide when it is opened. CabinGuard mirrors the armed state of every door, checks it against the flight phase, and warns before an armed door is opened at the gate.|预位状态的舱门一打开就会弹出滑梯。CabinGuard 同步每个舱门的预位状态，与飞行阶段核对，并在登机口打开预位舱门之前发出警告。
 door_crew|Crew at %1$s|%1$s 号位乘务员
-climate_sub|Temperature and humidity from fixed zone sensors; cabin pressure from the barometers in passengers’ phones. Thresholds are demo values.|温度和湿度来自固定的区域传感器；座舱压力来自乘客手机内置的气压计。阈值为演示值。
+climate_sub|Temperature and humidity from fixed zone sensors; cabin pressure from barometers in passenger phones. Thresholds are demo values.|温度和湿度来自固定的区域传感器；座舱压力来自乘客手机内置的气压计。阈值为演示值。
 climate_ok|Comfortable|舒适
 climate_check|Check|需检查
 climate_line|Humidity %1$s · CO2 %2$s ppm · %3$s people|湿度 %1$s · CO2 %2$s ppm · %3$s 人
@@ -506,7 +506,7 @@ meals_sub|Passengers choose meals and drinks in the app before service. Service 
 meals_carts|Carts in the aisle|过道中的餐车
 meals_trays|Tray tables down|放下的小桌板
 meals_dnd|Do not disturb|请勿打扰
-meals_note|Each cart is loaded from the orders of the rows it serves; the crew see the next rows’ orders as the cart moves.|每辆餐车按所服务各排的点单装载，餐车移动时乘务员能看到后面几排的订单。
+meals_note|Each cart is loaded from the orders of the rows it serves; the crew see the orders of the next rows as the cart moves.|每辆餐车按所服务各排的点单装载，餐车移动时乘务员能看到后面几排的订单。
 blankets_sub|Requests from the app and the call button, grouped into one trip per galley. Sleeping passengers are found from the seat, not from a camera.|来自应用和呼叫铃的请求，按厨房合并为一趟。熟睡的乘客由座椅识别，而不是摄像头。
 blankets_sleeping|%1$s asleep|%1$s 人在睡觉
 blankets_none|Nobody asleep in this cabin.|这个客舱没有人在睡觉。

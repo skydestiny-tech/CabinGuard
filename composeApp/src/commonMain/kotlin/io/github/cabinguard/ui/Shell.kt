@@ -142,7 +142,7 @@ private fun SideItem(p: Page, selected: Boolean, badge: Pair<Int, Color>?, onCli
     ) {
         Box(Modifier.width(3.dp).height(18.dp).background(if (selected) CG.cyan else Color.Transparent))
         Text(icon(p), color = if (selected) CG.cyan else CG.mute, fontSize = 14.sp, modifier = Modifier.width(18.dp))
-        Text(pageName(p), color = if (selected) CG.ink else CG.mute, fontSize = 14.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.weight(1f), maxLines = 1)
+        Text(pageName(p), color = if (selected) CG.ink else CG.mute, fontSize = 14.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.weight(1f), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         if (badge != null) Badge(badge.first, badge.second)
     }
 }
