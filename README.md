@@ -13,8 +13,7 @@ phone, an evacuation planner and the arrival report. A scripted, deterministic s
 > timings are demo values. Real crews follow their airline's procedures.
 
 **Try it:** web demo at **https://skydestiny-tech.github.io/CabinGuard/** (Chrome, Edge, Firefox, or Safari 18.2+;
-iPhone works too). Android APK and Windows installer: the latest run under
-[Actions → Build](https://github.com/skydestiny-tech/CabinGuard/actions/workflows/build.yml) → Artifacts.
+iPhone works too). Android APK and Windows installer: [Releases](https://github.com/skydestiny-tech/CabinGuard/releases/latest).
 
 ---
 

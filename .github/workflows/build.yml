@@ -1,12 +1,15 @@
 # Every push: run the shared tests on three platforms, build the Android app, the Windows desktop app
 # and the web app, and publish the web app to GitHub Pages.
 #
+# Pushing a tag such as v1.0.0 also publishes a GitHub release with the APK and the Windows installer.
+#
 # One-time setup for the web demo: repository Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
 name: Build
 
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -111,3 +114,36 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  release:
+    name: GitHub release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, android, desktop]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: CabinGuard-*
+          path: dist
+          merge-multiple: true
+      - name: Name the files for people downloading them
+        run: |
+          shopt -s nullglob
+          cd dist
+          for f in *.apk; do mv "$f" "CabinGuard-${GITHUB_REF_NAME}-android.apk"; done
+          for f in *.msi; do mv "$f" "CabinGuard-${GITHUB_REF_NAME}-windows-installer.msi"; done
+          for f in *.jar; do mv "$f" "CabinGuard-${GITHUB_REF_NAME}-windows.jar"; done
+          ls -l
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          body: |
+            **Try it in the browser:** https://skydestiny-tech.github.io/CabinGuard/
+
+            - `CabinGuard-${{ github.ref_name }}-android.apk`: Android 7.0 or newer. On a real phone the Passenger screen uses the phone's own battery and motion sensors.
+            - `CabinGuard-${{ github.ref_name }}-windows-installer.msi`: Windows installer, no Java needed.
+            - `CabinGuard-${{ github.ref_name }}-windows.jar`: run with Java 17+ (`java -jar ...`).
+
+            Concept prototype with a simulated cabin; not certified equipment.
