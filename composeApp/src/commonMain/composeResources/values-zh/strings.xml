@@ -313,4 +313,15 @@
     <string name="zone_seated">已就座</string>
     <string name="zone_title">%1$s 区 · 第 %2$s 排</string>
     <string name="zones_reported">8 个区已报告 %1$s 个</string>
+    <string name="twin_3d">3D 孪生</string>
+    <string name="twin_2d">座位图</string>
+    <string name="twin_reset">复位</string>
+    <string name="twin_hint">拖动旋转，双指或 +/− 缩放，点座位看详情。告警卡片上的“定位”会让镜头飞过去。</string>
+    <string name="view_orbit">环绕</string>
+    <string name="view_top">俯视</string>
+    <string name="view_side">侧视</string>
+    <string name="locate">定位</string>
+    <string name="class_business">公务舱</string>
+    <string name="class_premium">超级经济舱</string>
+    <string name="class_economy">经济舱</string>
 </resources>

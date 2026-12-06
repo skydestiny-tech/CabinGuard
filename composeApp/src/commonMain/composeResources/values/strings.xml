@@ -313,4 +313,15 @@
     <string name="zone_seated">Seated</string>
     <string name="zone_title">Zone %1$s · rows %2$s</string>
     <string name="zones_reported">%1$s of 8 zones reported</string>
+    <string name="twin_3d">3D twin</string>
+    <string name="twin_2d">Seat map</string>
+    <string name="twin_reset">Reset</string>
+    <string name="twin_hint">Drag to turn, pinch or +/− to zoom, tap a seat for details. Alerts have a Show button that flies the camera there.</string>
+    <string name="view_orbit">Orbit</string>
+    <string name="view_top">Top</string>
+    <string name="view_side">Side</string>
+    <string name="locate">Show</string>
+    <string name="class_business">Business</string>
+    <string name="class_premium">Premium economy</string>
+    <string name="class_economy">Economy</string>
 </resources>

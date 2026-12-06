@@ -1,5 +1,6 @@
 package io.github.cabinguard.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -8,18 +9,23 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -32,6 +38,8 @@ import io.github.cabinguard.core.cabin.SeatId
 import io.github.cabinguard.core.demo.Chapter
 import io.github.cabinguard.core.demo.DemoSnapshot
 import io.github.cabinguard.core.sensing.TurbulenceLevel
+import io.github.cabinguard.core.twin.TwinRenderer
+import io.github.cabinguard.core.twin.TwinView
 import io.github.cabinguard.core.util.formatMinSec
 import io.github.cabinguard.resources.*
 
@@ -42,7 +50,22 @@ fun CabinScreen(state: DemoState) {
     val snap = state.snapshot
     var layer by remember { mutableStateOf(MapLayer.BELTS) }
     var selected by remember { mutableStateOf<SeatId?>(null) }
+    var twin3d by remember { mutableStateOf(true) }
+    var view by remember { mutableStateOf(TwinView.ORBIT) }
+    val renderer = remember { TwinRenderer() }
     val effectiveLayer = if (snap.evacuation != null || snap.evacPlan != null) MapLayer.EXITS else layer
+    LaunchedEffect(selected) {
+        selected?.let { val st = A350.seat(it); renderer.camera.flyTo(st.x, st.y) }
+    }
+    val locate: (Alert) -> Unit = { a ->
+        twin3d = true
+        val pl = a.place
+        when {
+            pl.seat != null -> { selected = pl.seat; val st = A350.seat(pl.seat); renderer.camera.flyTo(st.x, st.y) }
+            pl.lavatory != null -> A350.lavatories.firstOrNull { it.id == pl.lavatory }?.let { renderer.camera.flyTo(it.x, it.y) }
+            pl.door != null -> A350.doors.firstOrNull { it.id == pl.door }?.let { renderer.camera.flyTo(it.x, it.side.sign * 2.4) }
+        }
+    }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         StatusBar(state)
@@ -55,21 +78,41 @@ fun CabinScreen(state: DemoState) {
         }
         Panel(s(Res.string.cabin_twin_title)) {
             ChipRow {
+                ChoiceChip(s(Res.string.twin_3d), twin3d, { twin3d = true })
+                ChoiceChip(s(Res.string.twin_2d), !twin3d, { twin3d = false })
+                Text("·", color = CG.dim)
                 for (l in MapLayer.entries) ChoiceChip(layerText(l), l == effectiveLayer, { layer = l })
             }
-            CabinMap(snap, effectiveLayer, selected, { selected = if (selected == it) null else it })
+            if (twin3d) {
+                ChipRow {
+                    for (v in TwinView.entries) ChoiceChip(viewText(v), v == view, { view = v; renderer.camera.setView(v) })
+                    ActionButton("−", { renderer.camera.zoomBy(1 / 1.5) })
+                    ActionButton("+", { renderer.camera.zoomBy(1.5) })
+                    ActionButton(s(Res.string.twin_reset), { view = TwinView.ORBIT; selected = null; renderer.camera.setView(TwinView.ORBIT) })
+                }
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val h = if (maxWidth >= 860.dp) 470.dp else 340.dp
+                    CabinTwin(
+                        snap, effectiveLayer, selected, { selected = if (selected == it) null else it }, renderer,
+                        Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(10.dp)).background(Color(0xFF06090D)),
+                    )
+                }
+                Sub(s(Res.string.twin_hint))
+            } else {
+                CabinMap(snap, effectiveLayer, selected, { selected = if (selected == it) null else it })
+            }
             Legend(effectiveLayer)
             selected?.let { SeatDetail(snap, it) }
         }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             if (maxWidth >= 860.dp) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1.2f), verticalArrangement = Arrangement.spacedBy(12.dp)) { AlertsPanel(state) }
+                    Column(Modifier.weight(1.2f), verticalArrangement = Arrangement.spacedBy(12.dp)) { AlertsPanel(state, locate) }
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(12.dp)) { SidePanels(snap) }
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    AlertsPanel(state)
+                    AlertsPanel(state, locate)
                     SidePanels(snap)
                 }
             }
@@ -139,16 +182,16 @@ private fun SeatDetail(snap: DemoSnapshot, id: SeatId) {
 }
 
 @Composable
-fun AlertsPanel(state: DemoState) {
+fun AlertsPanel(state: DemoState, onLocate: ((Alert) -> Unit)? = null) {
     val snap = state.snapshot
     Panel(s(Res.string.alerts_title, snap.alerts.size.toString())) {
         if (snap.alerts.isEmpty()) Empty(s(Res.string.no_alerts))
-        for (a in snap.alerts) AlertCard(a, snap.critical, state)
+        for (a in snap.alerts) AlertCard(a, snap.critical, state, onLocate?.let { f -> { f(a) } })
     }
 }
 
 @Composable
-fun AlertCard(a: Alert, critical: Boolean, state: DemoState) {
+fun AlertCard(a: Alert, critical: Boolean, state: DemoState, onLocate: (() -> Unit)? = null) {
     val held = a.heldInCriticalPhase(critical)
     EdgeCard(CG.severity(a.severity)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -161,6 +204,7 @@ fun AlertCard(a: Alert, critical: Boolean, state: DemoState) {
             if (a.status == AlertStatus.OPEN) ActionButton(s(Res.string.acknowledge), { state.act { acknowledge(a.id) } }, CG.severity(a.severity), primary = true)
             else Sub(s(Res.string.acknowledged), CG.ok)
             ActionButton(s(Res.string.done), { state.act { resolve(a.id) } })
+            if (onLocate != null && (a.place.seat != null || a.place.lavatory != null || a.place.door != null)) ActionButton(s(Res.string.locate), onLocate)
         }
     }
 }

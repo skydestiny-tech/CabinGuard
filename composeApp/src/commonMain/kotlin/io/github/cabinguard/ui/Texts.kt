@@ -324,3 +324,17 @@ fun clock(ms: Long): String {
     val min = (2 * 60 + ms * 20 / 60_000) % (24 * 60)
     return "${(min / 60).toString().padStart(2, '0')}:${(min % 60).toString().padStart(2, '0')}"
 }
+
+@Composable
+fun cabinClassText(c: io.github.cabinguard.core.cabin.CabinClass): String = when (c) {
+    io.github.cabinguard.core.cabin.CabinClass.BUSINESS -> s(Res.string.class_business)
+    io.github.cabinguard.core.cabin.CabinClass.PREMIUM -> s(Res.string.class_premium)
+    io.github.cabinguard.core.cabin.CabinClass.ECONOMY -> s(Res.string.class_economy)
+}
+
+@Composable
+fun viewText(v: io.github.cabinguard.core.twin.TwinView): String = when (v) {
+    io.github.cabinguard.core.twin.TwinView.ORBIT -> s(Res.string.view_orbit)
+    io.github.cabinguard.core.twin.TwinView.TOP -> s(Res.string.view_top)
+    io.github.cabinguard.core.twin.TwinView.SIDE -> s(Res.string.view_side)
+}

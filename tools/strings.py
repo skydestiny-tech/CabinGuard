@@ -314,6 +314,17 @@ zone_grid_note|Your seats: green fastened, amber open, grey empty.|本区座位�
 zone_seated|Seated|已就座
 zone_title|Zone %1$s · rows %2$s|%1$s 区 · 第 %2$s 排
 zones_reported|%1$s of 8 zones reported|8 个区已报告 %1$s 个
+twin_3d|3D twin|3D 孪生
+twin_2d|Seat map|座位图
+twin_reset|Reset|复位
+twin_hint|Drag to turn, pinch or +/− to zoom, tap a seat for details. Alerts have a Show button that flies the camera there.|拖动旋转，双指或 +/− 缩放，点座位看详情。告警卡片上的“定位”会让镜头飞过去。
+view_orbit|Orbit|环绕
+view_top|Top|俯视
+view_side|Side|侧视
+locate|Show|定位
+class_business|Business|公务舱
+class_premium|Premium economy|超级经济舱
+class_economy|Economy|经济舱
 """
 import os, sys
 root = sys.argv[1]
