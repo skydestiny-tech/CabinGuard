@@ -135,7 +135,7 @@
     <string name="jump_to">跳转到</string>
     <string name="lav_occupied">有人</string>
     <string name="lav_still">无动静</string>
-    <string name="lav_vacant">无人</string>
+    <string name="lav_vacant">空闲</string>
     <string name="layer_activity">活动</string>
     <string name="layer_belts">安全带</string>
     <string name="layer_exits">出口</string>
@@ -521,6 +521,9 @@
     <string name="fap_bright">明亮</string>
     <string name="fap_crew">客舱乘务员</string>
     <string name="fap_crew_line">%1$s 条告警 · 已检查 %2$s 项设备</string>
+    <string name="lav_door_side">%1$s 门 %2$s</string>
+    <string name="chk_bins_ok">行李架已锁好</string>
+    <string name="chk_upright_ok">靠背已调直，小桌板已收起</string>
     <string name="climate_overview_sub">12 个区域传感器和乘客手机气压计</string>
     <string name="climate_rh_line">湿度 %1$s · 无投诉</string>
     <string name="climate_cab_title">座舱高度 · 湿度</string>
@@ -530,7 +533,7 @@
     <string name="sys_belt_line">10,000 英尺：系安全带</string>
     <string name="sys_five_min">−5 分钟</string>
     <string name="sys_engines">发动机 · 罗尔斯·罗伊斯 Trent XWB</string>
-    <string name="sys_engine_n1">%1$s 号发动机 N1（百分比）</string>
+    <string name="sys_engine_n1">%1$s 号发动机 N1 %2$s</string>
     <string name="sys_thrust">%1$s推力 · 数字孪生中风扇在转动</string>
     <string name="sys_reverse">接地后反推</string>
     <string name="sys_gear_nose">前起落架</string>

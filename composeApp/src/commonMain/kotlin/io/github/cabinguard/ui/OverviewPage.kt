@@ -22,8 +22,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -222,11 +224,7 @@ private fun TwinPanel(state: DemoState) {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text("−", color = CG.ink, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { cam.zoomBy(1 / 1.25); zoom = cam.zoom.toFloat() }.padding(horizontal = 10.dp, vertical = 4.dp))
-                        Slider(
-                            value = zoom.coerceIn(0.6f, 4f), onValueChange = { zoom = it; cam.zoomTo(it.toDouble()) }, valueRange = 0.6f..4f,
-                            modifier = Modifier.width(if (narrow) 110.dp else 130.dp).height(32.dp),
-                            colors = SliderDefaults.colors(thumbColor = CG.cyan, activeTrackColor = CG.cyan, inactiveTrackColor = CG.line),
-                        )
+                        ZoomSlider(zoom, Modifier.width(if (narrow) 110.dp else 130.dp)) { zoom = it; cam.zoomTo(it.toDouble()) }
                         Text("+", color = CG.ink, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { cam.zoomBy(1.25); zoom = cam.zoom.toFloat() }.padding(horizontal = 10.dp, vertical = 4.dp))
                     }
                     ChoiceChip("● " + s(Res.string.twin_spin), spin, { cam.toggleSpin(); spin = cam.spinning })
@@ -255,6 +253,28 @@ private fun TwinPanel(state: DemoState) {
                 TwinLegend(layer)
             }
         }
+    }
+}
+
+/** The preview's range input: a thin track and a round thumb, zoom 0.6× to 4×. Tap or drag. */
+@Composable
+private fun ZoomSlider(value: Float, modifier: Modifier, onChange: (Float) -> Unit) {
+    val lo = 0.6f; val hi = 4f
+    val widthPx = remember { FloatArray(1) { 1f } }
+    fun at(x: Float) = (lo + (x / widthPx[0]).coerceIn(0f, 1f) * (hi - lo))
+    Canvas(
+        modifier.height(28.dp)
+            .pointerInput(Unit) { detectTapGestures(onTap = { onChange(at(it.x)) }) }
+            .pointerInput(Unit) { detectHorizontalDragGestures { change, _ -> change.consume(); onChange(at(change.position.x)) } },
+    ) {
+        widthPx[0] = size.width
+        val f = ((value - lo) / (hi - lo)).coerceIn(0f, 1f)
+        val cy = size.height / 2
+        val r = 7f * density
+        drawLine(CG.line, Offset(r, cy), Offset(size.width - r, cy), 4f * density, cap = StrokeCap.Round)
+        val x = r + f * (size.width - 2 * r)
+        drawLine(CG.cyan, Offset(r, cy), Offset(x, cy), 4f * density, cap = StrokeCap.Round)
+        drawCircle(CG.cyan, r, Offset(x, cy))
     }
 }
 
@@ -524,14 +544,24 @@ private fun ActivityPanel(state: DemoState) {
                     Bar((counts[a] ?: 0) / max.toFloat(), CG.activity(a), Modifier.weight(1f))
                     Text("${counts[a] ?: 0}", color = CG.ink, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(32.dp))
                 }
-            } else Column(m.horizontalScroll(rememberScrollState())) {
+            } else BoxWithConstraints(m) {
                 val cols = listOf(Activity.WATCHING, Activity.SLEEPING, Activity.READING, Activity.EATING, Activity.LAPTOP)
-                TableRow(listOf(s(Res.string.table_cabin), s(Res.string.table_on_board)) + cols.map { activityText(it) } + s(Res.string.table_other), header = true)
-                for (sec in A350.sections) {
+                val heads = listOf(s(Res.string.table_on_board)) + cols.map { activityText(it) } + s(Res.string.table_other)
+                val rows = A350.sections.map { sec ->
                     val ps = pax.filter { it.seat.row in sec.rows }
                     val occ = ps.filter { it.occupied }
                     val known = cols.map { c -> occ.count { it.activity == c } }
-                    TableRow(listOf(sectionName(sec), "${ps.size}") + known.map { "$it" } + "${ps.size - known.sum()}")
+                    sectionName(sec) to (listOf("${ps.size}") + known.map { "$it" } + "${ps.size - known.sum()}")
+                }
+                if (maxWidth >= 560.dp) Column(Modifier.horizontalScroll(rememberScrollState())) {
+                    TableRow(listOf(s(Res.string.table_cabin)) + heads, header = true)
+                    for ((name, cells) in rows) TableRow(listOf(name) + cells)
+                } else Column {
+                    for ((name, cells) in rows) {
+                        KeyValue(s(Res.string.table_cabin), name)
+                        heads.forEachIndexed { i, h -> KeyValue(h, cells[i], CG.mute) }
+                        Box(Modifier.fillMaxWidth().padding(vertical = 6.dp).height(1.dp).background(CG.line))
+                    }
                 }
             }
         }
@@ -706,7 +736,7 @@ fun LavCard(state: DemoState, lv: io.github.cabinguard.core.demo.LavatoryView, m
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(s(Res.string.place_lav, lv.id.toString()), color = CG.ink, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1)
-            Text("${lav.door} ${if (lav.side.sign < 0) "L" else "R"}", color = CG.mute, fontSize = 12.sp)
+            Text(s(Res.string.lav_door_side, lav.door.toString(), if (lav.side.sign < 0) "L" else "R"), color = CG.mute, fontSize = 12.sp)
         }
         Text(text, color = c, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
         Canvas(Modifier.fillMaxWidth().height(18.dp)) {

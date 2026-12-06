@@ -136,7 +136,7 @@ help_smoke|Smoke or fire|烟雾或起火
 jump_to|Jump to|跳转到
 lav_occupied|Occupied|有人
 lav_still|No movement|无动静
-lav_vacant|Vacant|无人
+lav_vacant|Vacant|空闲
 layer_activity|Activity|活动
 layer_belts|Seat belts|安全带
 layer_exits|Exits|出口
@@ -522,6 +522,9 @@ fap_night|Night|夜间
 fap_bright|Bright|明亮
 fap_crew|Cabin crew|客舱乘务员
 fap_crew_line|%1$s alerts · %2$s items checked|%1$s 条告警 · 已检查 %2$s 项设备
+lav_door_side|Door %1$s %2$s|%1$s 门 %2$s
+chk_bins_ok|Overhead bins latched|行李架已锁好
+chk_upright_ok|Seat backs upright, trays stowed|靠背已调直，小桌板已收起
 climate_overview_sub|12 zone sensors and passenger phone barometers|12 个区域传感器和乘客手机气压计
 climate_rh_line|Humidity %1$s · no complaints|湿度 %1$s · 无投诉
 climate_cab_title|Cabin altitude · humidity|座舱高度 · 湿度
@@ -531,7 +534,7 @@ sys_sub|Simulated; flight time is compressed for the demo|模拟；演示中飞�
 sys_belt_line|10,000 ft: seat belts|10,000 英尺：系安全带
 sys_five_min|−5 min|−5 分钟
 sys_engines|Engines · Rolls-Royce Trent XWB|发动机 · 罗尔斯·罗伊斯 Trent XWB
-sys_engine_n1|Engine %1$s N1 (percent)|%1$s 号发动机 N1（百分比）
+sys_engine_n1|Engine %1$s N1 %2$s|%1$s 号发动机 N1 %2$s
 sys_thrust|%1$s thrust · fans shown turning in the twin|%1$s推力 · 数字孪生中风扇在转动
 sys_reverse|Reverse thrust after touchdown|接地后反推
 sys_gear_nose|Nose|前起落架

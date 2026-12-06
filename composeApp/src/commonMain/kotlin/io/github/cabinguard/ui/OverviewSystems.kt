@@ -51,7 +51,7 @@ fun ClimateOverview(state: DemoState, go: (Page) -> Unit) {
             ActionButton(s(Res.string.show_on_twin), { state.layer = MapLayer.CLIMATE }, CG.cyan)
             Text(s(Res.string.details), color = CG.cyan, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { go(Page.CLIMATE) }.padding(6.dp))
         }
-        Tiles(4, 4, minTile = 150.dp) { i, m ->
+        Tiles(4, 4, minTile = 170.dp) { i, m ->
             if (i < 3) {
                 val z = air.zones[i]
                 val ok = z.comfortable
@@ -169,7 +169,7 @@ private fun EnginesBox(phase: FlightPhase) {
                     Text(n1.formatDecimals(1), color = CG.ink, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                 }
             }
-            Text(s(Res.string.sys_engine_n1, e.toString()), color = CG.mute, fontSize = 11.sp)
+            Text(s(Res.string.sys_engine_n1, e.toString(), "%"), color = CG.mute, fontSize = 11.sp)
         }
     }
     Text(if (reverse) s(Res.string.sys_reverse) else s(Res.string.sys_thrust, phaseText(phase)), color = CG.mute, fontSize = 12.sp)
@@ -199,8 +199,8 @@ private fun GearBox(state: DemoState, down: Boolean) {
     val bins = snap.alerts.count { it.type == AlertType.BIN_OPEN }
     val checks = listOf(
         s(Res.string.chk_belt_sign) to snap.beltSign,
-        s(Res.string.chk_bins, bins.toString()) to (bins == 0),
-        s(Res.string.chk_upright, reclined.toString(), trays.toString()) to (reclined == 0 && trays == 0),
+        (if (bins == 0) s(Res.string.chk_bins_ok) else s(Res.string.chk_bins, bins.toString())) to (bins == 0),
+        (if (reclined + trays == 0) s(Res.string.chk_upright_ok) else s(Res.string.chk_upright, reclined.toString(), trays.toString())) to (reclined == 0 && trays == 0),
         s(Res.string.chk_seated, open.toString(), away.toString()) to (snap.beltSign && open == 0 && away == 0),
         s(Res.string.chk_lavs, lavs.toString()) to (lavs == 0),
         s(Res.string.chk_warnings) to snap.alerts.none { it.severity == Severity.WARNING },

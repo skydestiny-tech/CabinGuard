@@ -521,6 +521,9 @@
     <string name="fap_bright">Bright</string>
     <string name="fap_crew">Cabin crew</string>
     <string name="fap_crew_line">%1$s alerts · %2$s items checked</string>
+    <string name="lav_door_side">Door %1$s %2$s</string>
+    <string name="chk_bins_ok">Overhead bins latched</string>
+    <string name="chk_upright_ok">Seat backs upright, trays stowed</string>
     <string name="climate_overview_sub">12 zone sensors and passenger phone barometers</string>
     <string name="climate_rh_line">Humidity %1$s · no complaints</string>
     <string name="climate_cab_title">Cabin altitude · humidity</string>
@@ -530,7 +533,7 @@
     <string name="sys_belt_line">10,000 ft: seat belts</string>
     <string name="sys_five_min">−5 min</string>
     <string name="sys_engines">Engines · Rolls-Royce Trent XWB</string>
-    <string name="sys_engine_n1">Engine %1$s N1 (percent)</string>
+    <string name="sys_engine_n1">Engine %1$s N1 %2$s</string>
     <string name="sys_thrust">%1$s thrust · fans shown turning in the twin</string>
     <string name="sys_reverse">Reverse thrust after touchdown</string>
     <string name="sys_gear_nose">Nose</string>
