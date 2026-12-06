@@ -60,8 +60,9 @@ fun CabinScreen(state: DemoState) {
     val locate: (Alert) -> Unit = { a ->
         twin3d = true
         val pl = a.place
+        val seat = pl.seat
         when {
-            pl.seat != null -> { selected = pl.seat; val st = A350.seat(pl.seat); renderer.camera.flyTo(st.x, st.y) }
+            seat != null -> { selected = seat; val st = A350.seat(seat); renderer.camera.flyTo(st.x, st.y) }
             pl.lavatory != null -> A350.lavatories.firstOrNull { it.id == pl.lavatory }?.let { renderer.camera.flyTo(it.x, it.y) }
             pl.door != null -> A350.doors.firstOrNull { it.id == pl.door }?.let { renderer.camera.flyTo(it.x, it.side.sign * 2.4) }
         }
