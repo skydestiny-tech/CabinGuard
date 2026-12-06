@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -124,8 +126,14 @@ fun Tiles(count: Int, perRow: Int, minTile: Dp = 150.dp, tile: @Composable (Int,
         while (across > 1 && (maxWidth - gap * (across - 1)) / across < minTile) across--
         // 1 dp of slack: pixel rounding must never push the last tile of a row onto the next one
         val w = (maxWidth - gap * (across - 1) - 1.dp) / across
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)) {
-            for (i in 0 until count) tile(i, Modifier.width(w))
+        // Row by row, every tile as tall as the tallest in its row, like the preview's CSS grid.
+        // (So a tile must not hold a BoxWithConstraints: intrinsic sizes cannot measure through it.)
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+            for (start in 0 until count step across) {
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    for (i in start until minOf(count, start + across)) tile(i, Modifier.width(w).fillMaxHeight())
+                }
+            }
         }
     }
 }
@@ -137,7 +145,7 @@ fun SwipeOrTiles(count: Int, perRow: Int, minTile: Dp, swipeTile: Dp, tile: @Com
         val gap = 12.dp
         if ((maxWidth - gap * (perRow - 1)) / perRow >= minTile) {
             val w = (maxWidth - gap * (perRow - 1) - 1.dp) / perRow
-            Row(horizontalArrangement = Arrangement.spacedBy(gap)) { for (i in 0 until count) tile(i, Modifier.width(w)) }
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(gap)) { for (i in 0 until count) tile(i, Modifier.width(w).fillMaxHeight()) }
         } else {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 for (i in 0 until count) tile(i, Modifier.width(swipeTile))
@@ -351,10 +359,10 @@ private fun SectionCards(state: DemoState) {
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             Text(if (sec == null) s(Res.string.section_all) else sectionName(sec), color = CG.ink, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            if (sec == null) Text(s(Res.string.section_all_sub), color = CG.mute, fontSize = 12.sp)
+            if (sec == null) Text(s(Res.string.section_all_sub), color = CG.mute, fontSize = 12.sp, lineHeight = 18.sp)
             else Text(s(Res.string.section_sub, seats.size.toString(), sec.cabinClass.configuration, sec.rows.first.toString(), sec.rows.last.toString()), color = CG.mute, fontSize = 12.sp)
             Row {
-                if (sec != null) Text(s(Res.string.section_on_board, onBoard.toString()), color = CG.mute, fontSize = 12.sp)
+                Text(s(Res.string.section_on_board, onBoard.toString()), color = CG.mute, fontSize = 12.sp)
                 if (alerts > 0) Text(" · " + s(Res.string.section_alerts, alerts.toString()), color = CG.caut, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
         }
