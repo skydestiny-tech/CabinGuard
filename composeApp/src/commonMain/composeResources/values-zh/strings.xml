@@ -523,4 +523,8 @@
     <string name="fap_bright">明亮</string>
     <string name="fap_crew">客舱乘务员</string>
     <string name="fap_crew_line">%1$s 条告警 · 已检查 %2$s 项设备</string>
+    <string name="belts_on_short">安全带灯亮</string>
+    <string name="belts_off_short">安全带灯灭</string>
+    <string name="demo_pause_short">暂停</string>
+    <string name="demo_play_short">继续</string>
 </resources>

@@ -523,4 +523,8 @@
     <string name="fap_bright">Bright</string>
     <string name="fap_crew">Cabin crew</string>
     <string name="fap_crew_line">%1$s alerts · %2$s items checked</string>
+    <string name="belts_on_short">Belts on</string>
+    <string name="belts_off_short">Belts off</string>
+    <string name="demo_pause_short">Pause</string>
+    <string name="demo_play_short">Play</string>
 </resources>

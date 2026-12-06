@@ -190,37 +190,45 @@ fun Header(state: DemoState, page: Page, compact: Boolean) {
             verticalArrangement = Arrangement.spacedBy(8.dp),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(Modifier.padding(end = 16.dp)) {
+            if (!compact) Column(Modifier.padding(end = 16.dp)) {
                 Text(s(Res.string.header_live), color = CG.mute, fontSize = 12.sp)
-                Text(pageName(page), color = CG.ink, fontSize = if (compact) 19.sp else 21.sp, fontWeight = FontWeight.Bold)
+                Text(pageName(page), color = CG.ink, fontSize = 21.sp, fontWeight = FontWeight.Bold)
             }
-            HeaderBox(if (snap.beltSign) s(Res.string.belts_on) else s(Res.string.belts_off_long), if (snap.beltSign) CG.caut else CG.mute)
-            HeaderBox((if (state.playing) "● " else "▶ ") + if (state.playing) s(Res.string.demo_pause) else s(Res.string.demo_play), CG.ink, onClick = { state.playing = !state.playing }, dot = CG.cyan)
-            CountBox(warnings, s(Res.string.sev_warning), CG.warn)
-            CountBox(cautions, s(Res.string.sev_caution), CG.caut)
-            Text("T+" + elapsed(snap.nowMs), color = CG.mute, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            HeaderBox(s(Res.string.demo_restart), CG.mute, onClick = { state.act { jumpTo(Chapter.PHONE_HEAT) } })
+            val belt = when {
+                compact && snap.beltSign -> s(Res.string.belts_on_short)
+                compact -> s(Res.string.belts_off_short)
+                snap.beltSign -> s(Res.string.belts_on)
+                else -> s(Res.string.belts_off_long)
+            }
+            HeaderBox(belt, if (snap.beltSign) CG.caut else CG.mute, small = compact)
+            val play = if (compact) { if (state.playing) s(Res.string.demo_pause_short) else s(Res.string.demo_play_short) } else { if (state.playing) s(Res.string.demo_pause) else s(Res.string.demo_play) }
+            HeaderBox((if (state.playing) "● " else "▶ ") + play, CG.ink, onClick = { state.playing = !state.playing }, small = compact)
+            CountBox(warnings, s(Res.string.sev_warning), CG.warn, small = compact)
+            CountBox(cautions, s(Res.string.sev_caution), CG.caut, small = compact)
+            Text("T+" + elapsed(snap.nowMs), color = CG.mute, fontSize = if (compact) 13.sp else 14.sp, fontWeight = FontWeight.Bold)
+            HeaderBox(s(Res.string.demo_restart), CG.mute, onClick = { state.act { jumpTo(Chapter.PHONE_HEAT) } }, small = compact)
         }
     }
     Box(Modifier.fillMaxWidth().height(1.dp).background(CG.line))
 }
 
 @Composable
-private fun HeaderBox(text: String, color: Color, onClick: (() -> Unit)? = null, dot: Color? = null) {
+private fun HeaderBox(text: String, color: Color, onClick: (() -> Unit)? = null, small: Boolean = false) {
     Row(
         Modifier.clip(RoundedCornerShape(8.dp)).background(CG.panel).border(1.dp, CG.line, RoundedCornerShape(8.dp))
             .let { if (onClick != null) it.clickable(onClick = onClick) else it }
-            .padding(horizontal = 12.dp, vertical = 7.dp),
+            .padding(horizontal = if (small) 9.dp else 12.dp, vertical = if (small) 5.dp else 7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text, color = color, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+        Text(text, color = color, fontSize = if (small) 12.sp else 13.sp, fontWeight = FontWeight.Bold, maxLines = 1)
     }
 }
 
 @Composable
-private fun CountBox(n: Int, label: String, c: Color) {
+private fun CountBox(n: Int, label: String, c: Color, small: Boolean = false) {
     Row(
-        Modifier.clip(RoundedCornerShape(8.dp)).background(if (n > 0) c else CG.panel).border(1.dp, if (n > 0) c else CG.line, RoundedCornerShape(8.dp)).padding(horizontal = 12.dp, vertical = 7.dp),
+        Modifier.clip(RoundedCornerShape(8.dp)).background(if (n > 0) c else CG.panel).border(1.dp, if (n > 0) c else CG.line, RoundedCornerShape(8.dp))
+            .padding(horizontal = if (small) 9.dp else 12.dp, vertical = if (small) 5.dp else 7.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {

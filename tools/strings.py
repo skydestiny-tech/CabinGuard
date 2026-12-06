@@ -524,6 +524,10 @@ fap_night|Night|夜间
 fap_bright|Bright|明亮
 fap_crew|Cabin crew|客舱乘务员
 fap_crew_line|%1$s alerts · %2$s items checked|%1$s 条告警 · 已检查 %2$s 项设备
+belts_on_short|Belts on|安全带灯亮
+belts_off_short|Belts off|安全带灯灭
+demo_pause_short|Pause|暂停
+demo_play_short|Play|继续
 """
 import os, sys
 root = sys.argv[1]

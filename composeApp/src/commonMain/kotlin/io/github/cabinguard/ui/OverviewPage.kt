@@ -117,6 +117,22 @@ fun Tiles(count: Int, perRow: Int, minTile: Dp = 150.dp, tile: @Composable (Int,
     }
 }
 
+/** [Tiles] when they fit on one row; otherwise a single row that scrolls sideways. */
+@Composable
+fun SwipeOrTiles(count: Int, perRow: Int, minTile: Dp, swipeTile: Dp, tile: @Composable (Int, Modifier) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val gap = 12.dp
+        if ((maxWidth - gap * (perRow - 1)) / perRow >= minTile) {
+            val w = (maxWidth - gap * (perRow - 1)) / perRow
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) { for (i in 0 until count) tile(i, Modifier.width(w)) }
+        } else {
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                for (i in 0 until count) tile(i, Modifier.width(swipeTile))
+            }
+        }
+    }
+}
+
 @Composable
 private fun TopEdgeCard(color: Color, modifier: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
     Column(
@@ -252,7 +268,8 @@ private fun SectionCards(state: DemoState) {
     val snap = state.snapshot
     val cam = state.twin.camera
     val all = listOf<CabinSection?>(null) + A350.sections
-    Tiles(all.size, 5, minTile = 150.dp) { i, m ->
+    // A phone gets one swipeable row instead of three rows of cards above the twin.
+    SwipeOrTiles(all.size, 5, minTile = 150.dp, swipeTile = 168.dp) { i, m ->
         val sec = all[i]
         val seats = if (sec == null) A350.seats else A350.seats.filter { it.id.row in sec.rows }
         val ids = seats.map { it.id }.toSet()
@@ -704,7 +721,7 @@ private fun BeltsPanel(state: DemoState) {
                             ) { Text(p.seat.toString(), color = if (snap.beltSign) CG.caut else CG.ink, fontSize = 12.sp, fontWeight = FontWeight.Bold) }
                             if (open.size > 24) Text("+${open.size - 24}", color = CG.mute, fontSize = 12.sp)
                         }
-                        Sub(if (snap.beltSign) s(Res.string.belts_sign_on_note) else s(Res.string.belts_open_note))
+                        Sub(s(Res.string.belts_open_note))
                     }
                 }
             }
@@ -724,7 +741,7 @@ private fun EventLog(state: DemoState, modifier: Modifier) {
             2 -> it.place?.lavatory != null
             else -> true
         }
-    }.take(40)
+    }.take(12)
     Panel(s(Res.string.log_title), modifier, trailing = {
         Segmented(listOf(s(Res.string.log_all), s(Res.string.log_alerts), s(Res.string.page_lavatories)), filter) { filter = it }
     }) {
@@ -789,8 +806,8 @@ private fun SeatPanel(state: DemoState, seat: io.github.cabinguard.core.cabin.Se
 private fun CoveragePanel(state: DemoState) {
     val snap = state.snapshot
     Panel(s(Res.string.coverage_title)) {
-        Row(Modifier.horizontalScroll(rememberScrollState())) {
-            Column {
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
+            Column(Modifier.widthIn(min = 360.dp)) {
                 CovRow(s(Res.string.coverage_area), s(Res.string.coverage_sensing), s(Res.string.coverage_units), s(Res.string.coverage_online), s(Res.string.coverage_alerts), header = true)
                 for (cls in io.github.cabinguard.core.cabin.CabinClass.entries) {
                     val ids = A350.seats.filter { it.cabinClass == cls }.map { it.id }.toSet()
@@ -806,11 +823,14 @@ private fun CoveragePanel(state: DemoState) {
 
 @Composable
 private fun CovRow(a: String, b: String, c: String, d: String, e: String, header: Boolean = false) {
-    Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
+    Row(Modifier.width(560.dp).padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
         val col = if (header) CG.mute else CG.ink
-        Text(a, color = col, fontSize = 13.sp, fontWeight = if (header) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.width(110.dp))
-        Text(b, color = CG.mute, fontSize = 12.sp, fontWeight = if (header) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.width(130.dp))
-        for (x in listOf(c, d, e)) Text(x, color = if (!header && x != "0" && x == e) CG.caut else col, fontSize = 13.sp, fontWeight = if (header) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.width(50.dp))
+        val w = if (header) FontWeight.Bold else FontWeight.Normal
+        Text(a, color = col, fontSize = 13.sp, fontWeight = w, modifier = Modifier.width(130.dp))
+        Text(b, color = CG.mute, fontSize = 12.sp, fontWeight = w, modifier = Modifier.width(220.dp))
+        listOf(c, d, e).forEachIndexed { i, x ->
+            Text(x, color = if (!header && i == 2 && x != "0") CG.caut else col, fontSize = 13.sp, fontWeight = if (header || (i == 2 && x != "0")) FontWeight.Bold else FontWeight.Normal, modifier = Modifier.width(70.dp))
+        }
     }
-    Box(Modifier.width(390.dp).height(1.dp).background(CG.line))
+    Box(Modifier.width(560.dp).height(1.dp).background(CG.line))
 }
