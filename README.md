@@ -127,8 +127,8 @@ Every push runs `.github/workflows/build.yml`: the shared tests on the JVM, as A
 in Node.js; the Android APK; a Windows jar and installer; and the web app, published to GitHub Pages. To turn the web
 demo on once: **Settings → Pages → Source: GitHub Actions**.
 
-The UI follows the system language: English, or Chinese (`values-zh`). The browser build has no Chinese font of its
-own, so the app bundles Noto Sans SC cut down to the 604 characters it can show (about 260 KB per weight,
+The UI follows the system language: English, or Chinese (`values-zh`); the web version also has an English / 中文 button in the header. The browser build has no Chinese font of its
+own, so the app bundles Noto Sans SC cut down to the 792 characters it can show (about 260 KB per weight,
 `tools/subset_font.py`; SIL Open Font License, see `licenses/`).
 
 ## Project structure
