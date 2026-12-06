@@ -122,7 +122,8 @@ fun Tiles(count: Int, perRow: Int, minTile: Dp = 150.dp, tile: @Composable (Int,
         val gap = 12.dp
         var across = perRow
         while (across > 1 && (maxWidth - gap * (across - 1)) / across < minTile) across--
-        val w = (maxWidth - gap * (across - 1)) / across
+        // 1 dp of slack: pixel rounding must never push the last tile of a row onto the next one
+        val w = (maxWidth - gap * (across - 1) - 1.dp) / across
         FlowRow(horizontalArrangement = Arrangement.spacedBy(gap), verticalArrangement = Arrangement.spacedBy(gap)) {
             for (i in 0 until count) tile(i, Modifier.width(w))
         }
@@ -135,7 +136,7 @@ fun SwipeOrTiles(count: Int, perRow: Int, minTile: Dp, swipeTile: Dp, tile: @Com
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val gap = 12.dp
         if ((maxWidth - gap * (perRow - 1)) / perRow >= minTile) {
-            val w = (maxWidth - gap * (perRow - 1)) / perRow
+            val w = (maxWidth - gap * (perRow - 1) - 1.dp) / perRow
             Row(horizontalArrangement = Arrangement.spacedBy(gap)) { for (i in 0 until count) tile(i, Modifier.width(w)) }
         } else {
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
