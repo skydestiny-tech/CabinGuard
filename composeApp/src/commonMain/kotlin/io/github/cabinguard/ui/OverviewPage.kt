@@ -178,7 +178,8 @@ private fun TwinPanel(state: DemoState) {
     val layer = if (snap.evacuation != null || snap.evacPlan != null) MapLayer.EXITS else state.layer
     Panel(null) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val narrow = maxWidth < 700.dp
+            val boxW = maxWidth
+            val narrow = boxW < 700.dp
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.padding(end = 12.dp)) {
@@ -197,8 +198,8 @@ private fun TwinPanel(state: DemoState) {
                 }
                 SectionCards(state)
                 val h = when {
-                    maxWidth >= 1100.dp -> 600.dp
-                    maxWidth >= 700.dp -> 500.dp
+                    boxW >= 1100.dp -> 600.dp
+                    boxW >= 700.dp -> 500.dp
                     else -> 420.dp
                 }
                 Box(
