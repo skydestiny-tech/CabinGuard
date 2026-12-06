@@ -35,7 +35,7 @@ import io.github.cabinguard.core.demo.DemoSnapshot
 import io.github.cabinguard.core.demo.PassengerView
 import kotlin.math.abs
 
-enum class MapLayer { BELTS, ACTIVITY, HEAT, EXITS }
+enum class MapLayer { PHONES, BELTS, ACTIVITY, HEAT, EXITS }
 
 private const val X0 = -2.6
 private const val X1 = 52.4
@@ -161,6 +161,11 @@ private fun seatColor(p: PassengerView?, layer: MapLayer, snap: DemoSnapshot): C
     if (p == null || p.gone) return Color(0xFF1C2430)
     if (snap.evacuation != null) return Color(0xFF1C2430)
     return when (layer) {
+        MapLayer.PHONES -> when {
+            p.thermal != null -> CG.severity(p.thermal)
+            !p.sharing -> Color(0xFF1E2632)
+            else -> CG.share
+        }
         MapLayer.BELTS -> when {
             !p.occupied -> CG.dim
             !p.buckled && snap.beltSign -> CG.caut

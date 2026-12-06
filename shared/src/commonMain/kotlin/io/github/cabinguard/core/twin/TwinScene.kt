@@ -23,7 +23,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /** Which property colours the seats, as on the 2D map. */
-enum class TwinLayer { BELTS, ACTIVITY, HEAT, EXITS }
+enum class TwinLayer { PHONES, BELTS, ACTIVITY, HEAT, EXITS }
 
 /** Words the twin writes into the scene, supplied in the UI language. */
 class TwinLabels(val cabinClass: (CabinClass) -> String, val lavatory: (Char) -> String)
@@ -58,12 +58,13 @@ class TwinRenderer {
         selected: SeatId?,
         labels: TwinLabels,
         lowDetail: Boolean = false,
+        showPeople: Boolean = true,
     ): TwinFrame {
         if (!started || dtS > 1.0) { camera.settle(width, height); started = true } else camera.step(dtS, width, height)
         groundOffset += groundSpeed(s.phase) * dtS
         val pr = Projector(camera, width, height)
         val pt = Painter(pr)
-        val scene = Scene(s, pr, pt, timeS, dtS, layer, selected, labels, lowDetail)
+        val scene = Scene(s, pr, pt, timeS, dtS, layer, selected, labels, lowDetail, showPeople)
         scene.draw()
         return TwinFrame(pt.prims, scene.hits)
     }
@@ -86,6 +87,7 @@ class TwinRenderer {
         val selected: SeatId?,
         val labels: TwinLabels,
         val lowDetail: Boolean,
+        val showPeople: Boolean,
     ) {
         val hits = ArrayList<SeatHit>(A350.seats.size)
         private val items = ArrayList<Item>(1200)
@@ -235,7 +237,7 @@ class TwinRenderer {
                 hits += SeatHit(seat.id, pc.x, pc.y, pc.depth)
                 var c = seatColor(pv)
                 if (pv != null && (pv.thermal == Severity.WARNING || pv.help == io.github.cabinguard.core.demo.HelpKind.SMOKE)) c = c.shade(0.7 + 0.3 * sin(t * 9))
-                val seated = pv != null && pv.occupied && !pv.gone && evac == null
+                val seated = showPeople && pv != null && pv.occupied && !pv.gone && evac == null
                 items += Item(pc.depth + 0.005) { seat(seat, z0, c, if (seated) pv else null, pc) }
                 if (seat.id == selected) items += Item(pc.depth - 0.5) {
                     val hx = seat.cabinClass.depth / 2; val hy = WIDTH.getValue(seat.cabinClass) / 2 - 0.03
@@ -247,6 +249,12 @@ class TwinRenderer {
         private fun seatColor(pv: PassengerView?): Rgba {
             if (pv == null || pv.gone || evac != null) return EMPTY
             val base = when (layer) {
+                TwinLayer.PHONES -> when {
+                    pv.thermal == Severity.CAUTION -> CAUT
+                    !pv.sharing -> EMPTY
+                    (zoneLevel[A350.zoneOf(A350.seat(pv.seat).x)]?.ordinal ?: 0) > 0 -> TURB[zoneLevel[A350.zoneOf(A350.seat(pv.seat).x)]!!.ordinal]!!
+                    else -> Rgba(46, 94, 72)
+                }
                 TwinLayer.BELTS -> when {
                     !pv.occupied -> AWAY
                     !pv.buckled && s.beltSign -> CAUT_SEAT
@@ -540,7 +548,7 @@ class TwinRenderer {
                 }
                 val pulse = if (vacant) 0.22 else 0.34 + 0.12 * sin(t * 4)
                 items += Item(pc.depth) {
-                    if (lv.occupied) {
+                    if (lv.occupied && showPeople) {
                         val lk = lookOf("lav${lv.id}${lv.visits}")
                         if (lv.still) seated(lx + 0.15, ly, FLOOR, lk, 0.0, null)
                         else standing(lx + sin(t * 1.3 + lx) * 0.08, ly, FLOOR, lk, null, -1, null)
@@ -570,6 +578,13 @@ class TwinRenderer {
         }
 
         private fun people() {
+            if (!showPeople) {
+                for (cv in s.crew) {
+                    val pc = p(cv.x, cv.y, FLOOR + 0.8) ?: continue
+                    items += Item(pc.depth) { pt.box(cv.x - 0.14, cv.x + 0.14, cv.y - 0.14, cv.y + 0.14, FLOOR, FLOOR + if (cv.seated) 0.85 else 1.45, if (cv.seated) OK else CYAN, Rgba(160, 185, 210, 0.55f)) }
+                }
+                return
+            }
             if (evac == null) for (pv in s.passengers) {
                 if (pv.occupied || pv.gone) continue
                 val st = A350.seat(pv.seat)

@@ -115,6 +115,8 @@ data class TurbulenceView(
     val zones: Map<CabinZone, TurbulenceLevel>,
     /** Seconds the cabin was secure before onset, once known. */
     val secureAheadS: Double?,
+    /** Median peak deviation from 1 g reported by the phones in each zone. */
+    val zonePeakG: Map<CabinZone, Double> = emptyMap(),
 )
 
 data class TurbulenceReport(val level: TurbulenceLevel, val durationS: Double, val secureAheadS: Double?, val peakG: Map<CabinZone, Double>, val cartsSecured: Int, val carts: Int, val crewSeated: Int)

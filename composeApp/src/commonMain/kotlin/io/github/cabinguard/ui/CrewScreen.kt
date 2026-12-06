@@ -47,8 +47,7 @@ fun CrewScreen(state: DemoState) {
     val snap = state.snapshot
     var crewId by remember { mutableStateOf(Crew.PURSER) }
     var tab by remember { mutableStateOf(CrewTab.TASKS) }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        StatusBar(state)
+    PageColumn {
         Panel(null, accent = CG.cyan) { Text(captionText(snap.caption), color = CG.ink, fontSize = 14.sp, lineHeight = 20.sp) }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             Column(Modifier.widthIn(max = 420.dp).weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -71,7 +70,7 @@ fun CrewScreen(state: DemoState) {
 }
 
 @Composable
-private fun roleText(id: String): String = when (Crew.member(id).role) {
+fun roleText(id: String): String = when (Crew.member(id).role) {
     io.github.cabinguard.core.cabin.CrewRole.PURSER -> s(Res.string.role_purser)
     io.github.cabinguard.core.cabin.CrewRole.BUSINESS -> s(Res.string.role_business)
     io.github.cabinguard.core.cabin.CrewRole.CART_1, io.github.cabinguard.core.cabin.CrewRole.CART_2 -> s(Res.string.role_cart)

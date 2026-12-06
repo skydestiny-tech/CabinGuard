@@ -68,7 +68,7 @@ enum class TwinView(val th: Double, val ph: Double, val k: Double) {
 class TwinCamera {
     var th = TwinView.ORBIT.th; private set
     var ph = TwinView.ORBIT.ph; private set
-    var dist = 70.0; private set
+    var dist = 62.0; private set
     var tx = HOME_X; private set
     var ty = 0.0; private set
     var tz = HOME_Z; private set
@@ -85,28 +85,55 @@ class TwinCamera {
     var focused = false; private set
 
     /** Distance that fits the whole aircraft on screen, from the last [step]. */
-    var fit = 70.0; private set
+    var fit = 62.0; private set
+
+    /** True when the view is taller than wide; the orbit view then looks along the cabin. */
+    var portrait = false; private set
+
+    private var focusDist = 30.0
 
     fun setView(v: TwinView) {
         view = v
         zoom = 1.0
         focused = false
         spinning = v == TwinView.ORBIT
-        gTh = v.th; gPh = v.ph
+        gTh = orbitTh(v); gPh = orbitPh(v)
         gTx = HOME_X; gTy = 0.0; gTz = HOME_Z
     }
 
     /** Glides to a point in the cabin and stops spinning, keeping the current angle. */
-    fun flyTo(x: Double, y: Double, z: Double = FLOOR + 0.6, closeness: Double = 4.5) {
+    fun flyTo(x: Double, y: Double, z: Double = FLOOR + 0.6, distance: Double = 30.0) {
         focused = true
         spinning = false
-        gTx = x; gTy = y; gTz = z
-        zoom = closeness
-        if (gPh < 0.35) gPh = 0.45
+        zoom = 1.0
+        focusDist = distance
+        if (view != TwinView.ORBIT) { view = TwinView.ORBIT; gTh = orbitTh(TwinView.ORBIT) }
+        gTx = x; gTy = y * 0.5; gTz = z
+        gPh = maxOf(gPh, 0.82)
     }
 
-    fun drag(dxPx: Float, dyPx: Float) {
+    /** Frames one cabin from above and behind. */
+    fun flyToCabin(x0: Double, x1: Double) {
+        focused = true
         spinning = false
+        zoom = 1.0
+        focusDist = maxOf(11.0, (x1 - x0) * 1.35)
+        if (view != TwinView.ORBIT) view = TwinView.ORBIT
+        gTx = (x0 + x1) / 2; gTy = 0.0; gTz = FLOOR + 0.2
+        gPh = gPh.coerceIn(0.95, 1.15); gTh = -2.35
+    }
+
+    /** Back to the whole aircraft in the current view. */
+    fun home() {
+        focused = false
+        zoom = 1.0
+        gTx = HOME_X; gTy = 0.0; gTz = HOME_Z
+        gPh = orbitPh(view)
+    }
+
+    fun toggleSpin() { spinning = !spinning }
+
+    fun drag(dxPx: Float, dyPx: Float) {
         th -= dxPx * 0.006
         ph = (ph + dyPx * 0.005).coerceIn(0.04, 1.52)
         gTh = th; gPh = ph
@@ -116,22 +143,33 @@ class TwinCamera {
         zoom = (zoom * f).coerceIn(0.6, 8.0)
     }
 
+    fun zoomTo(z: Double) {
+        zoom = z.coerceIn(0.6, 8.0)
+    }
+
+    private fun orbitTh(v: TwinView) = if (v == TwinView.ORBIT && portrait) -2.72 else v.th
+    private fun orbitPh(v: TwinView) = if (v == TwinView.ORBIT && portrait) 0.42 else v.ph
+
     fun step(dtS: Double, width: Float, height: Float) {
         val aspect = if (height > 0f) width / height else 1f
-        val halfH = atan(tan(FOV_HALF) * aspect)
-        fit = (38.0 / tan(halfH) * view.k).coerceIn(40.0, 260.0)
-        if (spinning) gTh += dtS * 0.05
-        val k = 1 - exp(-dtS * 3.5)
+        val wasPortrait = portrait
+        portrait = aspect < 1.1f
+        fit = if (portrait) 66.0 else 62.0 * (2.2 / aspect).coerceIn(1.0, 1.4)
+        if (wasPortrait != portrait && view == TwinView.ORBIT && !focused) { gTh = orbitTh(view); gPh = orbitPh(view) }
+        if (spinning && view == TwinView.ORBIT) gTh += dtS * 0.09
+        val k = 1 - exp(-dtS * 4.4)
         th += (gTh - th) * k; ph += (gPh - ph) * k
         tx += (gTx - tx) * k; ty += (gTy - ty) * k; tz += (gTz - tz) * k
-        val gD = fit / zoom
+        val gD = (if (focused) focusDist else fit * view.k) / zoom
         dist += (gD - dist) * k
     }
 
     /** Jumps to the goal at once: the first frame, and tests. */
     fun settle(width: Float, height: Float) {
         step(0.0, width, height)
-        th = gTh; ph = gPh; tx = gTx; ty = gTy; tz = gTz; dist = fit / zoom
+        if (view == TwinView.ORBIT && !focused) { gTh = orbitTh(view); gPh = orbitPh(view) }
+        th = gTh; ph = gPh; tx = gTx; ty = gTy; tz = gTz
+        dist = (if (focused) focusDist else fit * view.k) / zoom
     }
 
     companion object {

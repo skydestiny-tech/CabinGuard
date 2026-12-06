@@ -27,8 +27,7 @@ import io.github.cabinguard.resources.*
 @Composable
 fun ReportScreen(state: DemoState) {
     val r = state.snapshot.report
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        StatusBar(state)
+    PageColumn {
         Text(s(Res.string.report_title), color = CG.ink, fontWeight = FontWeight.Bold, fontSize = 18.sp)
         Sub(s(Res.string.report_intro, r.passengers.toString()))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {

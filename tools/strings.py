@@ -1,12 +1,6 @@
 # Source of truth for the UI strings: key | English | Chinese. Run: python3 tools/strings.py . (writes values/ and values-zh/strings.xml)
 # key | English | Chinese
 T = r"""
-app_tagline|Cabin active safety · one shared Kotlin core on Android, desktop and web|客舱主动安全 · 一套共享 Kotlin 核心，运行在 Android、桌面和网页
-nav_cabin|Cabin|客舱
-nav_crew|Crew phone|乘务员手机
-nav_passenger|Passenger|乘客
-nav_evacuation|Evacuation|撤离
-nav_report|Arrival report|落地报告
 acknowledge|Acknowledge|确认
 acknowledged|Acknowledged|已确认
 done|Done|完成
@@ -20,7 +14,6 @@ act_reading|Reading|阅读
 act_resting|Resting|休息
 act_sleeping|Sleeping|睡觉
 act_watching|Watching a film|看电影
-activity_note|Inferred in the seat from belt, recline, screen and motion. No camera, no microphone.|由座椅根据安全带、靠背、屏幕和动作推断。没有摄像头，没有麦克风。
 alert_assistance|Call button|呼唤铃
 alert_belts_open|Seat belts open|安全带未系
 alert_bin_open|Bin open|行李架未关
@@ -46,9 +39,7 @@ assist_wchc|Wheelchair, carried to seat|轮椅（需抬至座位）
 assist_wchs|Wheelchair, cannot climb steps|轮椅（不能上下台阶）
 bag|Cabin bag|手提行李
 belts_on|SEAT BELT SIGN ON|安全带灯亮
-belts_off|Seat belt sign off|安全带灯灭
 cabin_ready|Cabin ready at %1$s|%1$s 客舱准备完毕
-cabin_twin_title|Cabin twin · A350-900, 312 seats|客舱孪生 · A350-900，312 座
 cabin_wifi|Cabin Wi-Fi · CabinGuard|客舱 Wi-Fi · CabinGuard
 cap_belongings_summary|Belongings: %1$s items left on board, %2$s back with their owners, %3$s sent to lost and found with a reference number.|遗留物品：共 %1$s 件，%2$s 件已回到失主手中，%3$s 件转交失物招领并附查询编号。
 cap_belts_check|%1$s passengers still unbuckled. Their seats light up on the crew phones, so nobody walks every aisle.|还有 %1$s 位乘客没系安全带，座位直接亮在乘务员手机上，不用每条过道都走一遍。
@@ -111,7 +102,6 @@ detail_no_volunteer|No medical volunteer on board.|机上没有登记的医护�
 detail_seats|%1$s seats: %2$s|%1$s 个座位：%2$s
 detail_turbulence|Peak %1$s g|峰值 %1$s g
 detail_volunteer|Nearest medical volunteer: %1$s|最近的医护志愿者：%1$s
-disclaimer|Concept demo with simulated sensors. Not certified equipment: real procedures always come first.|概念演示，传感器为模拟数据。非适航认证设备，一切以实际程序为准。
 eq_defibrillator|Defibrillator (AED)|除颤仪（AED）
 eq_extinguisher|Fire extinguisher|灭火瓶
 eq_first_aid|First aid kit|急救箱
@@ -138,7 +128,6 @@ evac_rerouted|Sent past a blocked door|绕开受阻出口的人数
 evac_saved|Faster than nearest door|比就近出口快
 evac_target|Certification target: everyone out in %1$s with half the exits.|适航要求：只用一半出口，%1$s 内全部撤出。
 evac_title|What-if evacuation|撤离推演
-feet|%1$s ft|%1$s 英尺
 goes_to|→ %1$s · %2$s ago|→ %1$s · %2$s 前
 handed_over|Handed over|已交还
 help_medical|Medical help|医疗求助
@@ -162,7 +151,7 @@ legend_fastened|Fastened|已系
 legend_normal|Normal|正常
 legend_not_shared|Not shared|未共享
 legend_open|Open|未系
-log_title|Messages and log|消息与日志
+log_title|Event log|事件日志
 mark_checked|Mark checked|标记已检查
 msg_arm|Doors to automatic, cross-check.|各舱门滑梯预位，交叉检查。
 msg_disarm|Doors to manual, cross-check.|各舱门滑梯解除预位，交叉检查。
@@ -180,9 +169,6 @@ msg_zone_secure|Zone %1$s secure.|%1$s 区已安全。
 no_alerts|No open alerts.|没有未处理的告警。
 nothing_for_you|Nothing for you right now.|目前没有你的任务。
 nothing_yet|Nothing yet.|暂无。
-pause|Pause|暂停
-play|Play|播放
-restart|Restart|从头开始
 pax_evacuate|EVACUATE · go to door %1$s|撤离 · 前往 %1$s 门
 pax_evacuate_sub|Leave everything. Follow the floor lights. Your door may change if a queue builds up.|不要带行李，跟随地板灯光。如果排队变长，你的出口可能会改变。
 pax_fasten|Fasten your seat belt|请系好安全带
@@ -258,19 +244,14 @@ role_business|Business|公务舱
 role_cart|Cart|餐车
 role_mid|Mid cabin|中舱
 role_purser|Purser|乘务长
-safety_only|Critical phase: safety alerts only|关键阶段：只推送安全告警
 scenario_all|All doors usable|所有出口可用
 scenario_fail|Right-side fire, L2 slide fails|右侧起火，L2 滑梯失效
 scenario_l2r3|L2 and R3 blocked|L2 和 R3 受阻
 scenario_right|Right-side fire|右侧起火
-seat_assist|Needs help|需要协助
 seat_belt|Belt|安全带
-seat_crew|Crew|负责乘务员
 seat_door|Nearest door|最近出口
 seat_empty|Empty seat|空座
 seat_now|Now|当前
-seat_phone|Phone|手机
-seat_title|Seat %1$s · %2$s|座位 %1$s · %2$s
 secure_landing|Before landing|落地前
 secure_takeoff|Before take-off|起飞前
 sev_caution|Caution|注意
@@ -314,9 +295,6 @@ zone_grid_note|Your seats: green fastened, amber open, grey empty.|本区座位�
 zone_seated|Seated|已就座
 zone_title|Zone %1$s · rows %2$s|%1$s 区 · 第 %2$s 排
 zones_reported|%1$s of 8 zones reported|8 个区已报告 %1$s 个
-twin_3d|3D twin|3D 孪生
-twin_2d|Seat map|座位图
-twin_reset|Reset|复位
 twin_hint|Drag to turn, pinch or +/− to zoom, tap a seat for details. Alerts have a Show button that flies the camera there.|拖动旋转，双指或 +/− 缩放，点座位看详情。告警卡片上的“定位”会让镜头飞过去。
 view_orbit|Orbit|环绕
 view_top|Top|俯视
@@ -325,6 +303,227 @@ locate|Show|定位
 class_business|Business|公务舱
 class_premium|Premium economy|超级经济舱
 class_economy|Economy|经济舱
+app_subtitle|Cabin safety platform|客舱安全平台
+aircraft_label|Aircraft|飞机
+aircraft_name|Airbus A350-900|空客 A350-900
+cabin_label|Cabin|客舱
+cabin_config|312 seats: 32 business · 24 premium economy · 256 economy · 8 lavatories · 8 doors|312 座：公务舱 32 · 高端经济舱 24 · 经济舱 256 · 8 间洗手间 · 8 个舱门
+header_live|Operations · live|运行 · 实时
+footer_note|Simulated flight with compressed time. All sensing is anonymous: seats, not names; no cameras, no microphones.|模拟航班，时间经过压缩。所有感知都是匿名的：只有座位，没有姓名；没有摄像头，没有麦克风。
+group_monitor|Monitor|监控
+group_cabin|Cabin systems|客舱系统
+group_service|Service|服务
+group_crew_devices|Crew devices|乘务设备
+page_overview|Cabin overview|客舱总览
+page_alerts|Crew alerts|乘务告警
+page_turbulence|Turbulence watch|颠簸监测
+page_report|Arrival report|到达交接单
+page_lavatories|Lavatories|洗手间
+page_doors|Doors and evacuation|舱门与撤离
+page_climate|Cabin climate|客舱环境
+page_hygiene|Hygiene|卫生
+page_belongings|Belongings|随身物品
+page_meals|Meal service|餐饮服务
+page_blankets|Blankets|毯子
+page_passenger|Passenger app|乘客应用
+page_fap|Attendant panel|乘务控制面板
+page_crew_phone|Crew phone|乘务员手机
+belts_off_long|Seat belt sign off|安全带指示灯已熄灭
+demo_pause|Pause demo|暂停演示
+demo_play|Play demo|继续演示
+demo_restart|Restart|重新开始
+on|On|开
+off|Off|关
+close|Close|关闭
+details|Details|详情
+show_on_twin|Show on the twin|在数字孪生上显示
+try_it|Try it:|试一试：
+intro_title|One live safety picture of every seat, door and lavatory|一张实时画面，看清每个座位、舱门和洗手间的安全状态
+intro_body|Today the crew find problems by walking the aisle or waiting for a call button. CabinGuard combines the sensors a modern cabin can carry (seat belts, seat pads, lavatory radar, door switches, bins) with the passengers’ own phones, and tells the crew where to go first. Jump straight to a scene:|现在乘务员要靠巡视过道或等乘客按呼叫铃才能发现问题。CabinGuard 把现代客舱可以装的传感器（安全带、座垫、洗手间雷达、舱门开关、行李架）和乘客自己的手机结合起来，告诉乘务员先去哪里。直接跳到某个场景：
+intro_hide|Hide this introduction|隐藏这段介绍
+intro_watch|Watch ▶|观看 ▶
+intro_t1_k|Turbulence|颠簸
+intro_t1_v|Before the bumps|颠簸之前
+intro_t1_d|Service stopped, carts braked, every crew member seated; the cabin-secure report goes to the flight deck by itself.|服务已停、餐车已刹、乘务员全部就座；“客舱已固定”报告自动发给驾驶舱。
+intro_t2_k|Lavatory|洗手间
+intro_t2_v|30 s|30 秒
+intro_t2_d|Someone who collapses in an unlocked lavatory is found by the presence radar, not by chance.|有人在没锁门的洗手间里晕倒，靠人体雷达发现，而不是碰运气。
+intro_t3_k|Belongings|随身物品
+intro_t3_v|At the door|走到舱门时
+intro_t3_d|The owner gets a text the moment they leave without their tablet or bag.|物主忘了平板或包一走出舱门，就会收到短信。
+intro_t4_k|Evacuation|紧急撤离
+intro_t4_d|Fire on the right: balanced doors with live re-routing, against everyone running to the nearest door.|右侧起火：均衡分配舱门并实时改道，对比每人都跑向最近的舱门。
+intro_evac_value|%1$s vs %2$s|%1$s 对 %2$s
+twin_title|Cabin digital twin|客舱数字孪生
+twin_subtitle|312 seats, live · %1$s phones sharing|312 座，实时 · %1$s 部手机共享中
+twin_show|Show|显示
+twin_people|People|乘客
+twin_spin|Auto-rotate|自动旋转
+tour_label|Guided demo|导览演示
+layer_phones|Phones|手机
+section_all|Whole cabin|整个客舱
+section_all_sub|312 seats · 4 cabins|312 座 · 4 个客舱
+section_sub|%1$s seats · %2$s · rows %3$s–%4$s|%1$s 座 · %2$s · 第 %3$s–%4$s 排
+section_on_board|%1$s on board|在座 %1$s 人
+section_alerts|%1$s alerts|%1$s 条告警
+section_y1|Economy, forward|经济舱前段
+section_y2|Economy, aft|经济舱后段
+zone_phones|%1$s phones|%1$s 部手机
+turb_calm|Calm|平稳
+turb_quiet|No turbulence right now.|目前没有颠簸。
+hud_altitude|Altitude|高度
+hud_ft|ft|英尺
+hud_gear|Gear|起落架
+vs_level|Level|平飞
+vs_descending|Descending|下降中
+vs_ground|On the ground|在地面
+legend_sharing|Sharing|共享中
+legend_call|Passenger call|乘客呼叫
+legend_severe|Severe turbulence|严重颠簸
+legend_lav_vacant|Lavatory vacant|洗手间空闲
+legend_lav_occupied|Lavatory occupied|洗手间有人
+legend_door|Door / exit|舱门 / 出口
+legend_cart|Service cart|服务餐车
+legend_crew|Crew: navy uniform, red scarf or tie (purser gold); floor ring = cyan working · green seated · amber standing in turbulence|乘务员：藏青色制服，红色丝巾或领带（乘务长为金色）；地面圆环 = 青色工作中 · 绿色已就座 · 琥珀色颠簸中站立
+kpi_sensors|Sensors online|在线传感器
+kpi_sensors_sub|of %1$s seats|共 %1$s 个座位
+kpi_warnings|Open warnings|未处理的警告
+kpi_warnings_sub|immediate action|需立即处理
+kpi_cautions|Open cautions|未处理的注意
+kpi_cautions_sub|awareness, possible action|需留意，可能要处理
+kpi_lavs|Lavatories occupied|有人的洗手间
+kpi_lavs_locked|all locked|全部已锁门
+kpi_lavs_unlocked|%1$s not locked|%1$s 间未锁门
+kpi_ack|Mean time to acknowledge|平均确认时间
+kpi_ack_none|no acknowledgements yet|尚无确认记录
+kpi_ack_sub|over %1$s alerts|共 %1$s 条告警
+activity_title|What passengers are doing|乘客在做什么
+activity_sub|worked out from seat signals, no cameras · the crew see the activity, never what is on a screen|根据座椅信号推断，无摄像头 · 乘务员只看到活动类型，绝看不到屏幕内容
+activity_sleeping|%1$s asleep|%1$s 人在睡觉
+activity_dnd|%1$s do not disturb|%1$s 人请勿打扰
+activity_recline|Seats|座椅
+activity_recline_v|%1$s reclined · %2$s trays down|%1$s 个靠背放倒 · %2$s 个小桌板放下
+activity_signals|Signals: entertainment screen on, off or playing · reading light · recline · tray table · laptop on the power socket · how still the seat is · the do-not-disturb button. Passengers can stop sharing in the app; recline and tray table are always shared for take-off and landing.|信号：娱乐屏幕开、关或播放中 · 阅读灯 · 靠背角度 · 小桌板 · 笔记本电脑使用电源插座 · 座椅有多安静 · 请勿打扰按钮。乘客可在应用中停止共享；起飞和着陆时，靠背和小桌板状态始终共享。
+table_cabin|Cabin|客舱
+table_on_board|On board|在座
+table_other|Other|其他
+queue_title|Alert queue|告警队列
+queue_open|%1$s open|%1$s 条未处理
+queue_new|new|新
+turb_chart_title|Turbulence, last 2 minutes|颠簸，最近 2 分钟
+turb_chart_sub|peak per zone|各区域峰值
+chart_now|now|现在
+sim_title|Simulation|模拟
+sim_chapters|Jump to any chapter of the flight:|跳到航班的任意章节：
+sim_selected|From the selected seat:|从所选座位：
+sim_medical|Medical call|医疗呼叫
+sim_call|Call button|呼唤铃
+sim_pick_seat|Tap a seat on the twin first.|请先在数字孪生上点一个座位。
+belts_title|Seat belts|安全带
+belts_sign_on_note|Buckle switch and seat mat in every seat. The sign is on: open belts are cautions.|每个座位都有安全带扣开关和座垫传感器。指示灯已亮：未系安全带即为“注意”。
+belts_sign_off_note|Buckle switch and seat mat in every seat. The sign is off: shown for awareness only.|每个座位都有安全带扣开关和座垫传感器。指示灯已熄灭：仅供了解。
+belts_share|Fastened, of seated passengers|已就座乘客中系好安全带的比例
+belts_detail|%1$s seated of %2$s on board · %3$s away from seat · %4$s seats empty|在机 %2$s 人中 %1$s 人就座 · %3$s 人离座 · %4$s 个空座
+belts_by_zone|By zone|按区域
+belts_open_n|Not fastened (%1$s)|未系（%1$s）
+belts_open_note|Tap a seat to find it on the twin.|点座位可在数字孪生上找到它。
+log_all|All|全部
+log_alerts|Alerts|告警
+log_acked|Acknowledged: %1$s|已确认：%1$s
+log_escalated|Escalated: %1$s|已升级：%1$s
+log_resolved|Resolved: %1$s|已解决：%1$s
+log_info|Info|信息
+log_lav|Lavatory|洗手间
+messages_title|Messages|消息
+secure_title|Cabin secure check|客舱固定检查
+secure_none|No check running. Before take-off, landing and turbulence each zone reports here.|目前没有检查。起飞、着陆和颠簸前，各区域会在这里报告。
+coverage_title|Monitoring coverage|监测覆盖
+coverage_area|Area|区域
+coverage_sensing|Sensing|感知
+coverage_units|Units|数量
+coverage_online|Online|在线
+coverage_alerts|Alerts|告警
+coverage_phones|Passenger phones|乘客手机
+coverage_belts|Buckle switch + seat mat|安全带扣开关 + 座垫
+coverage_lavs|Radar + door contact + lock|雷达 + 门磁 + 门锁
+coverage_zones|Turbulence zones|颠簸区域
+coverage_consensus|Phone consensus|手机共识
+seat_class|Class|舱位
+seat_zone|Zone|区域
+seat_activity|Activity|活动
+seat_recline|Seat|座椅
+seat_reclined|Reclined|靠背放倒
+seat_upright|Upright|靠背直立
+seat_tray_down|tray down|小桌板放下
+seat_tray_up|tray stowed|小桌板收起
+seat_sensing|Sharing sensors|共享传感器
+seat_motion|Motion|晃动
+seat_start_sharing|Start sharing|开始共享
+seat_stop_sharing|Stop sharing|停止共享
+alerts_page_sub|Each alert arrives with its location and nearest door, often before anyone presses a call button. Show flies the twin camera to it.|每条告警都附带位置和最近的舱门，往往在任何人按呼叫铃之前就已发出。点“定位”会让数字孪生的镜头飞过去。
+turb_page_sub|Forecasts from the flight deck · live motion from passenger phones · brake and position sensors on the carts · crew devices|驾驶舱的预报 · 乘客手机的实时晃动 · 餐车的刹车和位置传感器 · 乘务员设备
+carts_title|Service carts|服务餐车
+carts_none|No carts in the aisle.|过道里没有餐车。
+cart_braked|Braked|已刹车
+cart_returning|Returning to galley|正在返回厨房
+cart_serving|Serving|服务中
+cart_stowed|Stowed in galley|已收进厨房
+cart_row|at row %1$s|在第 %1$s 排
+lav_sensing|Presence radar + door contact + lock, detected even when the door is not locked. Tap a lavatory to find it on the twin.|人体雷达 + 门磁 + 门锁，门没锁也能检测到。点洗手间可在数字孪生上找到它。
+lav_how_title|How occupancy is detected|如何检测有人
+lav_how_body|Today the occupied sign depends only on the door lock. Someone who does not lock the door, or who collapses inside, is invisible to the crew. CabinGuard fuses three sensors in every lavatory: the existing lock switch, a door contact, and a 60 GHz presence radar that reports only nobody, moving or still. It notices a still person by breathing-level motion. No camera, no microphone, no image of any kind.|现在“有人”指示只取决于门锁。没锁门的人，或在里面晕倒的人，乘务员都看不到。CabinGuard 在每间洗手间融合三种传感器：现有的门锁开关、门磁，以及 60 GHz 人体存在雷达，它只上报无人、移动或静止。通过呼吸级别的微动也能发现静止不动的人。没有摄像头，没有麦克风，不采集任何图像。
+lav_lock|Lock|门锁
+lav_radar|Radar|雷达
+lav_result|Result|结果
+lav_locked|locked|已锁
+lav_not_locked|not locked|未锁
+lav_moving|moving|移动
+lav_any|any|任意
+lav_unlocked|Occupied, not locked|有人，未上锁
+lav_still_30|still ≥ 30 s (demo)|静止 ≥ 30 秒（演示）
+lav_check_inside|CAUTION: check on occupant|注意：查看里面的人
+lav_in_turbulence|present in turbulence|颠簸时有人
+lav_back_to_seat|CAUTION: return to seat|注意：请回座位
+lav_smoke|Smoke detector|烟雾探测器
+lav_thresholds_note|A real system would use longer, configurable thresholds; these are shortened so the demo moves.|真实系统会使用更长、可配置的阈值；这里缩短是为了让演示节奏快一些。
+doors_title|Doors|舱门
+doors_airborne_note|In flight every door must be armed. Tap a door to find it on the twin.|飞行中所有舱门都必须预位。点舱门可在数字孪生上找到它。
+doors_ground_note|An armed door deploys its slide when it is opened. CabinGuard mirrors each door’s armed state, checks it against the flight phase, and warns before an armed door is opened at the gate.|预位状态的舱门一打开就会弹出滑梯。CabinGuard 同步每个舱门的预位状态，与飞行阶段核对，并在登机口打开预位舱门之前发出警告。
+door_crew|Crew at %1$s|%1$s 号位乘务员
+climate_sub|Temperature and humidity from fixed zone sensors; cabin pressure from the barometers in passengers’ phones. Thresholds are demo values.|温度和湿度来自固定的区域传感器；座舱压力来自乘客手机内置的气压计。阈值为演示值。
+climate_ok|Comfortable|舒适
+climate_check|Check|需检查
+climate_line|Humidity %1$s · CO2 %2$s ppm · %3$s people|湿度 %1$s · CO2 %2$s ppm · %3$s 人
+climate_altitude|Cabin altitude|座舱高度
+climate_barometers|median of %1$s phone barometers|取 %1$s 部手机气压计的中位数
+climate_how_title|Why not use the phones for temperature?|为什么不用手机测温度？
+climate_how_body|A phone cannot measure air temperature: its own battery warms it. So temperature, humidity and CO2 come from fixed zone sensors, while cabin altitude comes from many phone barometers, where the median cancels out any one bad reading. Cabin altitude is the height that matches the air pressure inside; the A350 keeps it near 6,000 ft in cruise, with 8,000 ft as the normal limit. Comfort band 21–25 °C; CO2 above 1,500 ppm is flagged.|手机测不了空气温度，因为它自己的电池会让它发热。所以温度、湿度和 CO2 来自固定的区域传感器；座舱高度则来自许多部手机的气压计，取中位数可抵消单个读数的误差。座舱高度是与舱内气压相对应的高度；A350 巡航时保持在约 6,000 英尺，正常上限为 8,000 英尺。舒适范围 21–25 °C；CO2 超过 1,500 ppm 会被标记。
+hygiene_sub|No sensor can see a virus in flight. CabinGuard watches the signals it can measure and plans the cleaning from them.|飞行中没有传感器能识别病毒；CabinGuard 监测能测量的信号，并据此安排清洁。
+hygiene_after_landing|The cleaning plan is written after landing.|消毒计划在落地后生成。
+belongings_sub|A pressure pad in every seat-back pocket · weight, latch and RFID reader in every bin · a tag on every cabin bag|每个座椅背后口袋都有压力垫 · 每个行李架都有称重传感器、锁扣开关和 RFID 读取器 · 每件手提行李都有标签
+belongings_none_yet|Nothing left behind so far. Items show up here when the owner leaves the aircraft without them.|目前没有遗留物品。物主离机而物品还在时，会显示在这里。
+belongings_how_title|How a bag finds its owner|包如何与物主对应
+belongings_how_body|At the gate, scanning the boarding pass prints a cabin-bag tag with flight, seat and tag number as text and a QR code, plus an RFID chip. On board, each bin reads the tags inside it, even a bag pushed three rows away. At the door, the seat sensors see the passenger stand up and the door counter sees them leave. If their tagged bag or pocket item is still on board, the crew at that door get a prompt and the passenger gets an app message, a text, then a call.|在登机口扫描登机牌时打印手提行李标签：以文字和二维码印上航班号、座位号和标签号，同一张标签里还有 RFID 芯片。在机上，每个行李架读取里面的标签，放在三排之外的包也能对应到座位。在舱门，座椅传感器看到乘客起身，舱门计数器看到他离开。如果他的标签物品或口袋物品仍在机上，该舱门的乘务员会收到提示，乘客会收到应用消息、短信，随后是电话。
+meals_sub|Passengers choose meals and drinks in the app before service. Service pauses by itself whenever the seat belt sign comes on.|乘客在服务前通过应用选择餐食和饮料。只要安全带指示灯亮起，服务就自动暂停。
+meals_carts|Carts in the aisle|过道中的餐车
+meals_trays|Tray tables down|放下的小桌板
+meals_dnd|Do not disturb|请勿打扰
+meals_note|Each cart is loaded from the orders of the rows it serves; the crew see the next rows’ orders as the cart moves.|每辆餐车按所服务各排的点单装载，餐车移动时乘务员能看到后面几排的订单。
+blankets_sub|Requests from the app and the call button, grouped into one trip per galley. Sleeping passengers are found from the seat, not from a camera.|来自应用和呼叫铃的请求，按厨房合并为一趟。熟睡的乘客由座椅识别，而不是摄像头。
+blankets_sleeping|%1$s asleep|%1$s 人在睡觉
+blankets_none|Nobody asleep in this cabin.|这个客舱没有人在睡觉。
+blankets_note|⊘ means do not disturb: the crew leave a blanket on the armrest without waking them.|⊘ 表示请勿打扰：乘务员会把毯子放在扶手上，不叫醒乘客。
+fap_sub|The touch screen already at the door for lights, temperature and calls. CabinGuard only adds safety pages to it; no new screen is needed.|舱门处原有的触摸屏，本来就用来控制灯光、温度和呼叫；CabinGuard 只是在上面增加安全页面，不需要新屏幕。
+fap_status|Status|状态
+fap_phase|Flight phase|飞行阶段
+fap_belt_sign|Seat belt sign|安全带指示灯
+fap_critical|Critical phase (quiet cabin)|关键阶段（静默客舱）
+fap_cabin_ready|Cabin ready reported|已报告客舱准备好
+fap_lights|Cabin lights|客舱灯光
+fap_night|Night|夜间
+fap_bright|Bright|明亮
+fap_crew|Cabin crew|客舱乘务员
+fap_crew_line|%1$s alerts · %2$s items checked|%1$s 条告警 · 已检查 %2$s 项设备
 """
 import os, sys
 root = sys.argv[1]

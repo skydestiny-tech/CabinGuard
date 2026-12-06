@@ -61,6 +61,7 @@ fun CabinTwin(
     onSeat: (SeatId?) -> Unit,
     renderer: TwinRenderer,
     modifier: Modifier = Modifier,
+    showPeople: Boolean = true,
 ) {
     val classNames = CabinClass.entries.associateWith { cabinClassText(it) }
     val lavNames = A350.lavatories.associate { it.id to s(Res.string.place_lav, it.id.toString()) }
@@ -91,13 +92,14 @@ fun CabinTwin(
         holder.lastMs = now
         holder.track(dt)
         val d = density
-        val f = renderer.frame(snap, size.width / d, size.height / d, now / 1000.0, dt, layer.twin(), selected, labels, holder.lowDetail)
+        val f = renderer.frame(snap, size.width / d, size.height / d, now / 1000.0, dt, layer.twin(), selected, labels, holder.lowDetail, showPeople)
         holder.frame = f
         paint(f, d, measurer, holder, family)
     }
 }
 
 fun MapLayer.twin(): TwinLayer = when (this) {
+    MapLayer.PHONES -> TwinLayer.PHONES
     MapLayer.BELTS -> TwinLayer.BELTS
     MapLayer.ACTIVITY -> TwinLayer.ACTIVITY
     MapLayer.HEAT -> TwinLayer.HEAT

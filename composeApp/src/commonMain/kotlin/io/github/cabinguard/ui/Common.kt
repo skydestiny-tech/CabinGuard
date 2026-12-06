@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +29,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 
 /** A titled card. */
@@ -35,14 +38,14 @@ fun Panel(title: String?, modifier: Modifier = Modifier, accent: Color = CG.line
     Column(
         modifier
             .clip(RoundedCornerShape(10.dp))
-            .background(CG.panel)
+            .background(CG.card)
             .border(1.dp, accent, RoundedCornerShape(10.dp))
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         if (title != null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(title, color = CG.ink, fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                Text(title, color = CG.ink, fontWeight = FontWeight.Bold, fontSize = 15.sp, modifier = Modifier.weight(1f))
                 trailing()
             }
         }
@@ -97,8 +100,8 @@ fun ActionButton(text: String, onClick: () -> Unit, color: Color = CG.cyan, prim
 @Composable
 fun KeyValue(key: String, value: String, valueColor: Color = CG.ink) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
-        Text(key, color = CG.mute, fontSize = 13.sp, modifier = Modifier.weight(1f))
-        Text(value, color = valueColor, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Text(key, color = CG.mute, fontSize = 13.sp, lineHeight = 18.sp, modifier = Modifier.weight(1f))
+        Text(value, color = valueColor, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End, modifier = Modifier.weight(1.3f, fill = false))
     }
 }
 
@@ -112,10 +115,11 @@ fun Empty(text: String) {
     Text(text, color = CG.dim, fontSize = 13.sp)
 }
 
-/** A horizontal, scrollable row of chips. */
+/** A row of chips that wraps onto more lines when it does not fit, so nothing is hidden or squeezed on a phone. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ChipRow(content: @Composable RowScope.() -> Unit) {
-    Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically, content = content)
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically, content = content)
 }
 
 /** A thin progress bar. */

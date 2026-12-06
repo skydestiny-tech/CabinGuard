@@ -863,7 +863,8 @@ class DemoFlight(private val seed: Int = 7) {
 
     fun snapshot(): DemoSnapshot {
         val run = evacRun
-        val zones = turb.all(nowMs).mapValues { it.value.level }
+        val zoneTurb = turb.all(nowMs)
+        val zones = zoneTurb.mapValues { it.value.level }
         return DemoSnapshot(
             nowMs = nowMs,
             phase = phase,
@@ -898,7 +899,7 @@ class DemoFlight(private val seed: Int = 7) {
             alerts = alerts.active,
             log = alerts.history.take(60),
             messages = messages.toList(),
-            turbulence = TurbulenceView(forecastLevel, forecastLevel?.let { (onsetMs - nowMs) / 1000.0 }, plan, zones, securedAtMs?.let { (onsetMs - it) / 1000.0 }),
+            turbulence = TurbulenceView(forecastLevel, forecastLevel?.let { (onsetMs - nowMs) / 1000.0 }, plan, zones, securedAtMs?.let { (onsetMs - it) / 1000.0 }, zoneTurb.mapValues { it.value.peakG }),
             secure = secure?.let { secureView(it) },
             equipment = equipment.mapValues { it.value.toSet() },
             left = tracker.left,

@@ -36,7 +36,7 @@ import io.github.cabinguard.resources.*
  * During the demo's evacuation the live run is shown on the twin.
  */
 @Composable
-fun EvacuationScreen(state: DemoState) {
+fun EvacuationScreen(state: DemoState, top: @Composable () -> Unit = {}) {
     val snap = state.snapshot
     var scenario by remember { mutableStateOf(Scenario.RIGHT_SIDE_FIRE) }
     var plan by remember { mutableStateOf<EvacPlan?>(null) }
@@ -46,8 +46,8 @@ fun EvacuationScreen(state: DemoState) {
         withFrameMillis { }
         plan = state.flight.planEvacuation(scenario)
     }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        StatusBar(state)
+    PageColumn {
+        top()
         Panel(s(Res.string.evac_title)) {
             Sub(s(Res.string.evac_intro))
             ChipRow { for (sc in Scenario.entries) ChoiceChip(scenarioText(sc), sc == scenario, { scenario = sc }) }

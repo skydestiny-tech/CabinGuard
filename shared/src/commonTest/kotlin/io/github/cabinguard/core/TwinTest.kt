@@ -75,7 +75,7 @@ class TwinTest {
         val seat = A350.seat(SeatId.parse("46D")!!)
         r.camera.flyTo(seat.x, seat.y)
         repeat(120) { r.camera.step(1.0 / 30, 1200f, 700f) }
-        assertTrue(abs(r.camera.tx - seat.x) < 0.05 && abs(r.camera.ty - seat.y) < 0.05)
-        assertTrue(r.camera.dist < r.camera.fit / 3)
+        assertTrue(abs(r.camera.tx - seat.x) < 0.05 && abs(r.camera.ty - seat.y * 0.5) < 0.05)
+        assertTrue(abs(r.camera.dist - 30.0) < 0.5)
     }
 }
