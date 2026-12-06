@@ -35,7 +35,8 @@ import io.github.cabinguard.core.demo.DemoSnapshot
 import io.github.cabinguard.core.demo.PassengerView
 import kotlin.math.abs
 
-enum class MapLayer { PHONES, BELTS, ACTIVITY, HEAT, EXITS }
+/** The seat colouring choices, in the preview's order. */
+enum class MapLayer { PHONES, ACTIVITY, BELTS, CLIMATE, HYGIENE, ITEMS, EXITS }
 
 private const val X0 = -2.6
 private const val X1 = 52.4
@@ -173,16 +174,9 @@ private fun seatColor(p: PassengerView?, layer: MapLayer, snap: DemoSnapshot): C
             else -> CG.ok
         }
         MapLayer.ACTIVITY -> CG.activity(p.activity)
-        MapLayer.HEAT -> {
-            val t = p.temperatureC
-            when {
-                p.thermal != null -> CG.severity(p.thermal)
-                !p.sharing || t == null -> Color(0xFF2A323E)
-                t >= 40 -> CG.warn
-                t >= 37 -> CG.caut
-                else -> Color(0xFF2E5E7A)
-            }
-        }
+        MapLayer.CLIMATE -> CG.zone(A350.zoneOf(p.seat))
+        MapLayer.HYGIENE -> if (p.unwell) CG.warn else if (p.occupied) CG.share else Color(0xFF1E2632)
+        MapLayer.ITEMS -> if (snap.left.any { it.owner == p.seat }) CG.caut else if (p.occupied) CG.share else Color(0xFF1E2632)
         MapLayer.EXITS -> CG.door(A350.nearestDoor(p.seat).id).copy(alpha = 0.75f)
     }.let { if (p.help != null) CG.warn else it }
 }

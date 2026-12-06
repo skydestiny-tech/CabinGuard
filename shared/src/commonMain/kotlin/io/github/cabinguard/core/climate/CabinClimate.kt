@@ -3,6 +3,7 @@ package io.github.cabinguard.core.climate
 import io.github.cabinguard.core.cabin.A350
 import io.github.cabinguard.core.cabin.CabinZone
 import io.github.cabinguard.core.demo.DemoSnapshot
+import kotlin.math.cos
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
@@ -30,6 +31,16 @@ object CabinClimate {
 
     /** Cabin altitude in feet: about 6,000 ft at cruise, the airfield on the ground. */
     fun cabinAltitude(aircraftFt: Int): Int = if (aircraftFt <= 0) 0 else min(6_000.0, aircraftFt * 0.154).roundToInt()
+
+    /** Which way a zone's temperature is drifting: 1 warming, -1 cooling, 0 steady. */
+    fun trend(nowMs: Long, zone: CabinZone): Int {
+        val slope = cos(nowMs / 45_000.0 + zone.ordinal * 1.7)
+        return when {
+            slope > 0.5 -> 1
+            slope < -0.5 -> -1
+            else -> 0
+        }
+    }
 
     fun of(s: DemoSnapshot): CabinAir {
         val airborne = s.phase.airborne

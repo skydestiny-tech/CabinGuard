@@ -179,7 +179,7 @@ fun TopTabs(state: DemoState, page: Page, onPage: (Page) -> Unit) {
 /** Page title on the left; the flight's state and the demo controls on the right, wrapping on a phone. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Header(state: DemoState, page: Page, compact: Boolean) {
+fun Header(state: DemoState, page: Page, compact: Boolean, onLanguage: ((String) -> Unit)? = null) {
     val snap = state.snapshot
     val warnings = snap.alerts.count { it.severity == Severity.WARNING }
     val cautions = snap.alerts.count { it.severity == Severity.CAUTION }
@@ -207,6 +207,11 @@ fun Header(state: DemoState, page: Page, compact: Boolean) {
             CountBox(cautions, s(Res.string.sev_caution), CG.caut, small = compact)
             Text("T+" + elapsed(snap.nowMs), color = CG.mute, fontSize = if (compact) 13.sp else 14.sp, fontWeight = FontWeight.Bold)
             HeaderBox(s(Res.string.demo_restart), CG.mute, onClick = { state.act { jumpTo(Chapter.PHONE_HEAT) } }, small = compact)
+            if (onLanguage != null) {
+                val zh = androidx.compose.ui.text.intl.Locale.current.language == "zh"
+                // Each language names itself, as on the preview's button.
+                HeaderBox(if (zh) "English" else "中文", Color(0xFFB9C6FF), onClick = { onLanguage(if (zh) "en" else "zh") }, small = compact)
+            }
         }
     }
     Box(Modifier.fillMaxWidth().height(1.dp).background(CG.line))

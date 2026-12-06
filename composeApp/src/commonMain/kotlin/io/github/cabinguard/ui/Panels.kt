@@ -26,7 +26,9 @@ fun layerText(l: MapLayer): String = when (l) {
     MapLayer.PHONES -> s(Res.string.layer_phones)
     MapLayer.BELTS -> s(Res.string.layer_belts)
     MapLayer.ACTIVITY -> s(Res.string.layer_activity)
-    MapLayer.HEAT -> s(Res.string.layer_heat)
+    MapLayer.CLIMATE -> s(Res.string.layer_climate)
+    MapLayer.HYGIENE -> s(Res.string.layer_hygiene)
+    MapLayer.ITEMS -> s(Res.string.layer_items)
     MapLayer.EXITS -> s(Res.string.layer_exits)
 }
 

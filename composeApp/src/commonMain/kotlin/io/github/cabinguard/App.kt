@@ -56,11 +56,27 @@ class DemoState(val flight: DemoFlight = DemoFlight()) {
     /** Colouring of the twin and the seat map. */
     var layer by mutableStateOf(MapLayer.PHONES)
 
+    /** The page on screen. */
+    var page by mutableStateOf(Page.OVERVIEW)
+
+    /** The overview's introduction, hidden by its own link or when another page sends the user to the twin. */
+    var introHidden by mutableStateOf(false)
+
+    /** "Show on the twin" from another page: the overview, scrolled to the twin, with that colouring. */
+    fun showOnTwin(l: MapLayer) {
+        layer = l
+        introHidden = true
+        page = Page.OVERVIEW
+    }
+
     /** The twin's camera and motion, kept while the user moves between pages. */
     val twin = TwinRenderer()
 
     /** One sample a second of each zone's turbulence, for the two-minute chart. */
     val turbHistory = ArrayDeque<Pair<Long, Map<io.github.cabinguard.core.cabin.CabinZone, Double>>>()
+
+    /** Altitude once a second for the last five minutes of demo time, for the aircraft systems chart. */
+    val altHistory = ArrayDeque<Pair<Long, Int>>()
 
     /** Lavatory → when the current occupant went in (demo ms), for the "occupied for" timers. */
     val lavSince = HashMap<Char, Long>()
@@ -68,11 +84,15 @@ class DemoState(val flight: DemoFlight = DemoFlight()) {
     fun refresh() {
         snapshot = flight.snapshot()
         val s = snapshot
-        if (turbHistory.isNotEmpty() && s.nowMs < turbHistory.last().first) { turbHistory.clear(); lavSince.clear() }
+        if (turbHistory.isNotEmpty() && s.nowMs < turbHistory.last().first) { turbHistory.clear(); lavSince.clear(); altHistory.clear() }
         for (l in s.lavatories) if (l.occupied) lavSince.getOrPut(l.id) { s.nowMs } else lavSince.remove(l.id)
         if (turbHistory.isEmpty() || s.nowMs - turbHistory.last().first >= 1000) {
             turbHistory.addLast(s.nowMs to s.turbulence.zonePeakG)
             while (turbHistory.size > 125) turbHistory.removeFirst()
+        }
+        if (altHistory.isEmpty() || s.nowMs - altHistory.last().first >= 1000) {
+            altHistory.addLast(s.nowMs to s.altitudeFt)
+            while (altHistory.size > 305) altHistory.removeFirst()
         }
     }
 
@@ -94,9 +114,10 @@ enum class Page(val group: NavGroup) {
 enum class NavGroup { MONITOR, CABIN, SERVICE, CREW_DEVICES }
 
 @Composable
-fun App(deviceSensors: DeviceSensors? = null) {
+/** [onLanguage] switches the UI language (the web build passes it; other platforms follow the system). */
+fun App(deviceSensors: DeviceSensors? = null, onLanguage: ((String) -> Unit)? = null) {
     val state = remember { DemoState() }
-    var page by remember { mutableStateOf(Page.OVERVIEW) }
+    var page by state::page
 
     LaunchedEffect(state) {
         var last = 0L
@@ -117,7 +138,7 @@ fun App(deviceSensors: DeviceSensors? = null) {
             val wide = maxWidth >= 1000.dp
             val content: @Composable (Modifier) -> Unit = { m ->
                 Column(m) {
-                    Header(state, page, compact = !wide)
+                    Header(state, page, compact = !wide, onLanguage = onLanguage)
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         when (page) {
                             Page.OVERVIEW -> OverviewPage(state) { page = it }

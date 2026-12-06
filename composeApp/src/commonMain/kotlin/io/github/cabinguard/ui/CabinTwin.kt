@@ -102,7 +102,9 @@ fun MapLayer.twin(): TwinLayer = when (this) {
     MapLayer.PHONES -> TwinLayer.PHONES
     MapLayer.BELTS -> TwinLayer.BELTS
     MapLayer.ACTIVITY -> TwinLayer.ACTIVITY
-    MapLayer.HEAT -> TwinLayer.HEAT
+    MapLayer.CLIMATE -> TwinLayer.CLIMATE
+    MapLayer.HYGIENE -> TwinLayer.HYGIENE
+    MapLayer.ITEMS -> TwinLayer.ITEMS
     MapLayer.EXITS -> TwinLayer.EXITS
 }
 

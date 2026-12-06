@@ -40,21 +40,10 @@ import io.github.cabinguard.resources.*
 
 // ------------------------------------------------------------------ shared twin card
 
-/** The cabin twin as a compact card at the top of a page, with the layer that page is about. */
+/** The preview's "Show on the twin" button: back to the overview's twin with this page's colouring. */
 @Composable
-fun PageTwin(state: DemoState, layer: MapLayer, height: Dp = 380.dp) {
-    val snap = state.snapshot
-    Panel(s(Res.string.twin_title), trailing = { Text(layerText(layer), color = CG.mute, fontSize = 13.sp) }) {
-        BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val h = if (maxWidth < 700.dp) 300.dp else height
-            Box(
-                Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(8.dp))
-                    .background(Brush.radialGradient(listOf(Color(0xFF122033), Color(0xFF0B1119), Color(0xFF080B10)), radius = 900f)),
-            ) {
-                CabinTwin(snap, layer, state.selected, { state.selected = if (state.selected == it) null else it }, state.twin, Modifier.fillMaxWidth().height(h))
-            }
-        }
-    }
+fun ShowOnTwin(state: DemoState, layer: MapLayer, color: Color = CG.cyan) {
+    ActionButton("● " + s(Res.string.show_on_twin), { state.showOnTwin(layer) }, color)
 }
 
 // ------------------------------------------------------------------ monitor
@@ -64,7 +53,6 @@ fun CrewAlertsPage(state: DemoState) {
     val snap = state.snapshot
     PageColumn {
         Sub(s(Res.string.alerts_page_sub))
-        PageTwin(state, MapLayer.PHONES)
         Columns(listOf(1.4f, 1f)) { i, m ->
             if (i == 0) Column(m) { AlertsPanel(state) { locate(state, it) } }
             else Column(m, verticalArrangement = Arrangement.spacedBy(14.dp)) { SecurePanel(snap); MessagesPanel(snap) }
@@ -81,7 +69,7 @@ fun TurbulencePage(state: DemoState) {
             Text(s(Res.string.try_it), color = CG.mute, fontSize = 13.sp)
             ChoiceChip(chapterText(Chapter.TURBULENCE), snap.chapter == Chapter.TURBULENCE, { state.act { jumpTo(Chapter.TURBULENCE) } })
         }
-        PageTwin(state, MapLayer.PHONES)
+        ShowOnTwin(state, MapLayer.PHONES)
         Columns(listOf(1f, 1.2f)) { i, m ->
             if (i == 0) Column(m, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 TurbulencePanel(snap)
@@ -110,7 +98,6 @@ fun LavatoriesPage(state: DemoState) {
     val snap = state.snapshot
     PageColumn {
         Sub(s(Res.string.lav_sensing))
-        PageTwin(state, MapLayer.ACTIVITY, 340.dp)
         Tiles(8, 4, minTile = 140.dp) { i, m -> LavCard(state, snap.lavatories.sortedBy { it.id }[i], m) }
         Columns(listOf(1.3f, 1f)) { i, m ->
             if (i == 0) Panel(s(Res.string.lav_how_title), m) {
@@ -143,7 +130,7 @@ private fun FusionRow(a: String, b: String, c: String, cColor: Color = CG.ink, h
 fun DoorsPage(state: DemoState) {
     EvacuationScreen(state) {
         val snap = state.snapshot
-        PageTwin(state, MapLayer.EXITS)
+        ShowOnTwin(state, MapLayer.EXITS, CG.ok)
         Panel(s(Res.string.doors_title)) {
             Sub(if (snap.phase.airborne) s(Res.string.doors_airborne_note) else s(Res.string.doors_ground_note))
             Tiles(8, 8, minTile = 120.dp) { i, m ->
@@ -175,7 +162,7 @@ fun ClimatePage(state: DemoState) {
     val air = CabinClimate.of(snap)
     PageColumn {
         Sub(s(Res.string.climate_sub))
-        PageTwin(state, MapLayer.HEAT, 340.dp)
+        ShowOnTwin(state, MapLayer.CLIMATE)
         Tiles(4, 4, minTile = 150.dp) { i, m ->
             if (i < 3) {
                 val z = air.zones[i]
@@ -212,7 +199,7 @@ fun HygienePage(state: DemoState) {
     val r = state.snapshot.report
     PageColumn {
         Sub(s(Res.string.hygiene_sub))
-        PageTwin(state, MapLayer.ACTIVITY, 340.dp)
+        ShowOnTwin(state, MapLayer.HYGIENE)
         Columns(listOf(1.2f, 1f)) { i, m ->
             if (i == 0) Panel(s(Res.string.report_cleaning), m) {
                 if (r.cleaning.isEmpty()) Empty(s(Res.string.hygiene_after_landing))
@@ -234,7 +221,7 @@ fun BelongingsPage(state: DemoState) {
     val snap = state.snapshot
     PageColumn {
         Sub(s(Res.string.belongings_sub))
-        PageTwin(state, MapLayer.BELTS, 340.dp)
+        ShowOnTwin(state, MapLayer.ITEMS)
         Panel(s(Res.string.report_lost)) {
             if (snap.left.isEmpty()) Empty(s(Res.string.belongings_none_yet))
             for (item in snap.left) {
@@ -265,7 +252,7 @@ fun MealsPage(state: DemoState) {
     val seated = snap.passengers.filter { it.occupied && !it.gone }
     PageColumn {
         Sub(s(Res.string.meals_sub))
-        PageTwin(state, MapLayer.ACTIVITY, 340.dp)
+        ShowOnTwin(state, MapLayer.ACTIVITY)
         Tiles(4, 4, minTile = 140.dp) { i, m ->
             val (label, value) = when (i) {
                 0 -> s(Res.string.meals_carts) to "${snap.carts.count { it.inAisle }} / ${snap.carts.size}"
@@ -300,7 +287,7 @@ fun BlanketsPage(state: DemoState) {
     val snap = state.snapshot
     PageColumn {
         Sub(s(Res.string.blankets_sub))
-        PageTwin(state, MapLayer.ACTIVITY, 340.dp)
+        ShowOnTwin(state, MapLayer.ACTIVITY)
         for (sec in A350.sections) {
             val sleeping = snap.passengers.filter { it.occupied && !it.gone && it.activity == Activity.SLEEPING && it.seat.row in sec.rows }
             Panel(sectionName(sec), trailing = { Text(s(Res.string.blankets_sleeping, sleeping.size.toString()), color = CG.mute, fontSize = 13.sp) }) {

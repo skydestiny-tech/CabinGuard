@@ -41,6 +41,13 @@ object CG {
 
     fun door(id: String): Color = doors[id] ?: mute
 
+    /** The preview's zone colours: forward blue, mid cyan, aft violet. */
+    fun zone(z: io.github.cabinguard.core.cabin.CabinZone): Color = when (z) {
+        io.github.cabinguard.core.cabin.CabinZone.FORWARD -> Color(0xFF6EA8FF)
+        io.github.cabinguard.core.cabin.CabinZone.MID -> Color(0xFF38C6E0)
+        io.github.cabinguard.core.cabin.CabinZone.AFT -> Color(0xFFB48CFF)
+    }
+
     fun severity(s: Severity?): Color = when (s) {
         Severity.WARNING -> warn
         Severity.CAUTION -> caut

@@ -20,6 +20,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -45,6 +49,7 @@ import io.github.cabinguard.core.alerts.Severity
 import io.github.cabinguard.core.cabin.A350
 import io.github.cabinguard.core.cabin.CabinSection
 import io.github.cabinguard.core.cabin.CabinZone
+import io.github.cabinguard.core.climate.CabinClimate
 import io.github.cabinguard.core.demo.Chapter
 import io.github.cabinguard.core.demo.DemoSnapshot
 import io.github.cabinguard.core.demo.FlightPhase
@@ -60,9 +65,8 @@ import io.github.cabinguard.resources.*
 /** The purser's overview, laid out as in the web preview. */
 @Composable
 fun OverviewPage(state: DemoState, go: (Page) -> Unit) {
-    var introHidden by remember { mutableStateOf(false) }
     PageColumn {
-        if (!introHidden) Intro(state) { introHidden = true }
+        if (!state.introHidden) Intro(state) { state.introHidden = true }
         TwinPanel(state)
         KpiRow(state)
         ActivityPanel(state)
@@ -75,6 +79,8 @@ fun OverviewPage(state: DemoState, go: (Page) -> Unit) {
         }
         LavatoryStrip(state, go)
         BeltsPanel(state)
+        ClimateOverview(state, go)
+        AircraftSystems(state)
         Columns(listOf(1.6f, 1.0f)) { i, m ->
             if (i == 0) EventLog(state, m)
             else Column(m, verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -134,7 +140,7 @@ fun SwipeOrTiles(count: Int, perRow: Int, minTile: Dp, swipeTile: Dp, tile: @Com
 }
 
 @Composable
-private fun TopEdgeCard(color: Color, modifier: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+fun TopEdgeCard(color: Color, modifier: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
     Column(
         modifier.clip(RoundedCornerShape(10.dp)).background(CG.panel2).border(1.dp, CG.line, RoundedCornerShape(10.dp)),
     ) {
@@ -192,47 +198,84 @@ private fun TwinPanel(state: DemoState) {
     var spin by remember { mutableStateOf(cam.spinning) }
     val sharing = snap.passengers.count { it.sharing && !it.gone }
     val layer = if (snap.evacuation != null || snap.evacPlan != null) MapLayer.EXITS else state.layer
+    var zoom by remember { mutableStateOf(cam.zoom.toFloat()) }
     Panel(null) {
         BoxWithConstraints(Modifier.fillMaxWidth()) {
             val boxW = maxWidth
             val narrow = boxW < 700.dp
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.padding(end = 12.dp)) {
                         Text(s(Res.string.twin_title), color = CG.ink, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                        Text(s(Res.string.twin_subtitle, sharing.toString()), color = CG.mute, fontSize = 13.sp)
+                        Text(s(Res.string.twin_subtitle, sharing.toString()), color = CG.mute, fontSize = 13.sp, lineHeight = 19.sp)
                     }
                     Segmented(TwinView.entries.map { viewText(it) }, TwinView.entries.indexOf(view)) { i ->
-                        view = TwinView.entries[i]; cam.setView(view); spin = cam.spinning; state.selected = null
+                        view = TwinView.entries[i]; cam.setView(view); spin = cam.spinning; zoom = cam.zoom.toFloat(); state.selected = null
                     }
-                    Text(s(Res.string.twin_show), color = CG.mute, fontSize = 13.sp)
-                    Segmented(MapLayer.entries.map { layerText(it) }, MapLayer.entries.indexOf(layer)) { state.layer = MapLayer.entries[it] }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(s(Res.string.twin_show), color = CG.mute, fontSize = 13.sp)
+                        LayerMenu(layer) { state.layer = it }
+                    }
                     ChoiceChip(s(Res.string.twin_people), people, { people = !people })
-                    ActionButton("−", { cam.zoomBy(1 / 1.4) }, CG.ink)
-                    ActionButton("+", { cam.zoomBy(1.4) }, CG.ink)
+                    Row(
+                        Modifier.clip(RoundedCornerShape(8.dp)).background(CG.panel2).border(1.dp, CG.line, RoundedCornerShape(8.dp)).padding(horizontal = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("−", color = CG.ink, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { cam.zoomBy(1 / 1.25); zoom = cam.zoom.toFloat() }.padding(horizontal = 10.dp, vertical = 4.dp))
+                        Slider(
+                            value = zoom.coerceIn(0.6f, 4f), onValueChange = { zoom = it; cam.zoomTo(it.toDouble()) }, valueRange = 0.6f..4f,
+                            modifier = Modifier.width(if (narrow) 110.dp else 130.dp).height(32.dp),
+                            colors = SliderDefaults.colors(thumbColor = CG.cyan, activeTrackColor = CG.cyan, inactiveTrackColor = CG.line),
+                        )
+                        Text("+", color = CG.ink, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { cam.zoomBy(1.25); zoom = cam.zoom.toFloat() }.padding(horizontal = 10.dp, vertical = 4.dp))
+                    }
                     ChoiceChip("● " + s(Res.string.twin_spin), spin, { cam.toggleSpin(); spin = cam.spinning })
                 }
                 SectionCards(state)
                 val h = when {
                     boxW >= 1100.dp -> 600.dp
                     boxW >= 700.dp -> 500.dp
-                    else -> 420.dp
+                    else -> 440.dp
                 }
                 Box(
                     Modifier.fillMaxWidth().height(h).clip(RoundedCornerShape(8.dp))
                         .background(Brush.radialGradient(listOf(Color(0xFF122033), Color(0xFF0B1119), Color(0xFF080B10)), radius = 900f)),
                 ) {
                     CabinTwin(snap, layer, state.selected, { state.selected = if (state.selected == it) null else it }, state.twin, Modifier.fillMaxWidth().height(h), showPeople = people)
-                    if (!narrow) ZoneChips(snap, Modifier.align(Alignment.TopStart).padding(12.dp))
-                    Hud(snap, narrow, Modifier.align(Alignment.TopEnd).padding(if (narrow) 8.dp else 12.dp))
-                    TourBar(snap, Modifier.align(Alignment.BottomStart).padding(if (narrow) 8.dp else 12.dp).widthIn(max = 640.dp))
+                    ZoneChips(snap, narrow, Modifier.align(Alignment.TopStart).padding(if (narrow) 8.dp else 12.dp))
+                    // The preview keeps the flight data top right on a wide screen and bottom right on a phone, under the zone chips.
+                    Hud(snap, narrow, Modifier.align(if (narrow) Alignment.BottomEnd else Alignment.TopEnd).padding(if (narrow) 8.dp else 12.dp))
+                    if (!narrow) TourBar(snap, Modifier.align(Alignment.BottomStart).padding(12.dp).widthIn(max = 640.dp))
                 }
+                if (narrow) TourBar(snap, Modifier.fillMaxWidth())
                 ChipRow {
                     Text(s(Res.string.jump_to), color = CG.mute, fontSize = 13.sp)
                     for (c in Chapter.entries) ChoiceChip(chapterText(c), c == snap.chapter, { state.act { jumpTo(c) } })
                 }
                 TwinLegend(layer)
             }
+        }
+    }
+}
+
+/** The preview's "Show" select: a button with the current layer that opens the list. */
+@Composable
+private fun LayerMenu(layer: MapLayer, onSelect: (MapLayer) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    Box {
+        Row(
+            Modifier.clip(RoundedCornerShape(8.dp)).background(CG.panel2).border(1.dp, CG.line, RoundedCornerShape(8.dp))
+                .clickable { open = true }.padding(horizontal = 12.dp, vertical = 7.dp).widthIn(min = 96.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(layerText(layer), color = CG.ink, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f, fill = false))
+            Text("▼", color = CG.mute, fontSize = 10.sp)
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.background(CG.panel2)) {
+            for (l in MapLayer.entries) DropdownMenuItem(
+                text = { Text(layerText(l), color = if (l == layer) CG.cyan else CG.ink, fontSize = 14.sp, fontWeight = if (l == layer) FontWeight.Bold else FontWeight.Normal) },
+                onClick = { onSelect(l); open = false },
+            )
         }
     }
 }
@@ -268,8 +311,7 @@ private fun SectionCards(state: DemoState) {
     val snap = state.snapshot
     val cam = state.twin.camera
     val all = listOf<CabinSection?>(null) + A350.sections
-    // A phone gets one swipeable row instead of three rows of cards above the twin.
-    SwipeOrTiles(all.size, 5, minTile = 150.dp, swipeTile = 168.dp) { i, m ->
+    Tiles(all.size, 5, minTile = 150.dp) { i, m ->
         val sec = all[i]
         val seats = if (sec == null) A350.seats else A350.seats.filter { it.id.row in sec.rows }
         val ids = seats.map { it.id }.toSet()
@@ -295,26 +337,30 @@ private fun SectionCards(state: DemoState) {
 }
 
 @Composable
-private fun ZoneChips(snap: DemoSnapshot, modifier: Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+private fun ZoneChips(snap: DemoSnapshot, narrow: Boolean, modifier: Modifier) {
+    val air = CabinClimate.of(snap).zones.associateBy { it.zone }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(if (narrow) 4.dp else 6.dp)) {
         for (z in CabinZone.entries) {
             val lvl = snap.turbulence.zones[z] ?: TurbulenceLevel.NONE
             val phones = snap.passengers.count { it.sharing && !it.gone && A350.zoneOf(it.seat) == z }
             val c = when (lvl) { TurbulenceLevel.NONE -> CG.ok; TurbulenceLevel.LIGHT -> CG.t1; TurbulenceLevel.MODERATE -> CG.t2; TurbulenceLevel.SEVERE -> CG.t3 }
+            val fs = if (narrow) 11.sp else 12.sp
             Row(
-                Modifier.clip(RoundedCornerShape(7.dp)).background(Color(0xE60F151D)).border(1.dp, CG.line, RoundedCornerShape(7.dp)).padding(horizontal = 10.dp, vertical = 5.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
+                Modifier.clip(RoundedCornerShape(7.dp)).background(Color(0xE60F151D)).border(1.dp, CG.line, RoundedCornerShape(7.dp))
+                    .padding(horizontal = if (narrow) 8.dp else 10.dp, vertical = if (narrow) 3.dp else 5.dp),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(if (narrow) 7.dp else 10.dp),
             ) {
                 Box(Modifier.size(7.dp).clip(RoundedCornerShape(4.dp)).background(c))
-                Text(zoneText(z), color = CG.ink, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(96.dp), maxLines = 1)
-                Text(if (lvl == TurbulenceLevel.NONE) s(Res.string.turb_calm) else levelText(lvl), color = c, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                Text(s(Res.string.zone_phones, phones.toString()), color = CG.mute, fontSize = 12.sp)
+                Text(zoneText(z), color = CG.ink, fontSize = fs, fontWeight = FontWeight.Bold, modifier = if (narrow) Modifier else Modifier.width(110.dp), maxLines = 1)
+                Text(if (lvl == TurbulenceLevel.NONE) s(Res.string.turb_calm) else levelText(lvl), color = c, fontSize = fs, fontWeight = FontWeight.Bold)
+                if (!narrow) air[z]?.let { Text("${it.temperatureC.formatDecimals(1)} °C", color = CG.ok, fontSize = fs, fontWeight = FontWeight.Bold) }
+                Text(s(Res.string.zone_phones, phones.toString()), color = CG.mute, fontSize = fs)
             }
         }
     }
 }
 
-private fun n1(p: FlightPhase): Double = when (p) {
+fun n1(p: FlightPhase): Double = when (p) {
     FlightPhase.CRUISE -> 84.0
     FlightPhase.DESCENT -> 32.0
     FlightPhase.APPROACH -> 55.0
@@ -346,10 +392,8 @@ private fun Hud(snap: DemoSnapshot, narrow: Boolean, modifier: Modifier) {
             Text(s(Res.string.hud_ft), color = CG.mute, fontSize = 12.sp)
         }
         HudRow(if (snap.altitudeFt >= 18_000) "FL${snap.altitudeFt / 100}" else "", verticalText(snap.phase))
-        if (!narrow) {
-            HudRow(phaseText(snap.phase), s(Res.string.hud_gear) + " " + if (gearDown) "■■■" else "□□□", if (gearDown) CG.ok else CG.mute)
-            HudRow("N1", "${n1(snap.phase).formatDecimals(1)} • ${n1(snap.phase).formatDecimals(1)}")
-        }
+        HudRow(phaseText(snap.phase), s(Res.string.hud_gear) + " " + if (gearDown) "■■■" else "□□□", if (gearDown) CG.ok else CG.mute)
+        HudRow("N1", "${n1(snap.phase).formatDecimals(1)} • ${n1(snap.phase).formatDecimals(1)}")
     }
 }
 
@@ -399,9 +443,13 @@ private fun TwinLegend(layer: MapLayer) {
                 LegendDot(Color(0xFF269660), s(Res.string.legend_fastened)); LegendDot(Color(0xFFC4922C), s(Res.string.legend_open)); LegendDot(Color(0xFF404E64), s(Res.string.legend_away))
             }
             MapLayer.ACTIVITY -> for (a in Activity.entries) LegendDot(CG.activity(a), activityText(a))
-            MapLayer.HEAT -> {
-                LegendDot(Color(0xFF2E5E7A), s(Res.string.legend_normal)); LegendDot(CG.caut, "37 °C+"); LegendDot(CG.warn, "40 °C+")
+            MapLayer.CLIMATE -> {
+                LegendDot(Color(0xFF4078DC), s(Res.string.legend_cool)); LegendDot(Color(0xFF268C80), s(Res.string.climate_ok)); LegendDot(CG.caut, s(Res.string.legend_warm))
             }
+            MapLayer.HYGIENE -> {
+                LegendDot(CG.warn, s(Res.string.legend_unwell)); LegendDot(CG.caut, s(Res.string.legend_contact))
+            }
+            MapLayer.ITEMS -> LegendDot(CG.caut, s(Res.string.legend_item_left))
             MapLayer.EXITS -> for (d in A350.doors) LegendDot(CG.door(d.id), d.id)
         }
         LegendDot(CG.caut, s(Res.string.sev_caution)); LegendDot(CG.warn, s(Res.string.sev_warning)); LegendDot(CG.call, s(Res.string.legend_call))
@@ -434,7 +482,7 @@ private fun KpiRow(state: DemoState) {
     val acked = snap.alerts.mapNotNull { a -> a.acknowledgedAtMs?.let { it - a.raisedAtMs } }
     Tiles(6, 6, minTile = 150.dp) { i, m ->
         when (i) {
-            0 -> Kpi(m, s(Res.string.kpi_sensors), "$sharing", s(Res.string.kpi_sensors_sub, A350.seats.size.toString()), CG.ink, sharing / A350.seats.size.toFloat())
+            0 -> Kpi(m, s(Res.string.kpi_sensors), "$sharing", s(Res.string.kpi_sensors_sub, A350.seats.size.toString(), "${sharing * 100 / A350.seats.size}%"), CG.ink, sharing / A350.seats.size.toFloat())
             1 -> Kpi(m, s(Res.string.kpi_warnings), "$warnings", s(Res.string.kpi_warnings_sub), if (warnings > 0) CG.warn else CG.ink)
             2 -> Kpi(m, s(Res.string.kpi_cautions), "$cautions", s(Res.string.kpi_cautions_sub), if (cautions > 0) CG.caut else CG.ink)
             3 -> Kpi(m, s(Res.string.kpi_lavs), "$lavOcc / 8", if (unlocked > 0) s(Res.string.kpi_lavs_unlocked, unlocked.toString()) else s(Res.string.kpi_lavs_locked), CG.ink)

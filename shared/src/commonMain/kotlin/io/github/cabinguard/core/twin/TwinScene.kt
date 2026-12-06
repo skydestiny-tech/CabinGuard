@@ -23,7 +23,9 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /** Which property colours the seats, as on the 2D map. */
-enum class TwinLayer { PHONES, BELTS, ACTIVITY, HEAT, EXITS }
+/** What the seat colours show. CLIMATE: the zone's air temperature; HYGIENE: unwell passengers and their contact seats;
+ * ITEMS: seats whose pocket or bag was left behind. */
+enum class TwinLayer { PHONES, BELTS, ACTIVITY, HEAT, CLIMATE, HYGIENE, ITEMS, EXITS }
 
 /** Words the twin writes into the scene, supplied in the UI language. */
 class TwinLabels(val cabinClass: (CabinClass) -> String, val lavatory: (Char) -> String)
@@ -96,6 +98,13 @@ class TwinRenderer {
         private val onGround = !s.phase.airborne
         private val groundZ = -5.7 - s.altitudeFt * 0.004
         private val zoneLevel = s.turbulence.zones
+        private val zoneTemp: Map<io.github.cabinguard.core.cabin.CabinZone, Double> =
+            if (layer == TwinLayer.CLIMATE) io.github.cabinguard.core.climate.CabinClimate.of(s).zones.associate { it.zone to it.temperatureC } else emptyMap()
+        private val unwellSeats: Set<SeatId> = if (layer == TwinLayer.HYGIENE) s.passengers.filter { it.unwell }.map { it.seat }.toSet() else emptySet()
+        private val contactSeats: Set<SeatId> =
+            if (unwellSeats.isEmpty()) emptySet() else io.github.cabinguard.core.hygiene.CleaningPlanner.contactSeats(unwellSeats) - unwellSeats
+        private val itemSeats: Set<SeatId> =
+            if (layer == TwinLayer.ITEMS) s.left.flatMap { listOfNotNull(it.owner, SeatId.parse(it.location)) }.toSet() else emptySet()
         private val maxTurb = zoneLevel.values.maxOfOrNull { it.ordinal } ?: 0
 
         private fun p(x: Double, y: Double, z: Double) = pr.p(x, y, z)
@@ -273,6 +282,13 @@ class TwinRenderer {
                         else -> Rgba(46, 94, 122)
                     }
                 }
+                TwinLayer.CLIMATE -> climateColor(zoneTemp[A350.zoneOf(A350.seat(pv.seat).x)])
+                TwinLayer.HYGIENE -> when (pv.seat) {
+                    in unwellSeats -> WARN
+                    in contactSeats -> CAUT
+                    else -> if (pv.occupied) Rgba(46, 94, 72) else AWAY
+                }
+                TwinLayer.ITEMS -> if (pv.seat in itemSeats) CAUT else if (pv.occupied) Rgba(46, 94, 72) else AWAY
                 TwinLayer.EXITS -> DOORS[A350.nearestDoor(pv.seat).id] ?: EMPTY
             }
             return when {
@@ -280,6 +296,15 @@ class TwinRenderer {
                 pv.thermal == Severity.WARNING -> WARN
                 else -> base
             }
+        }
+
+        /** Blue below the comfort band, teal inside it, amber then red above it. */
+        private fun climateColor(t: Double?): Rgba = when {
+            t == null -> EMPTY
+            t < io.github.cabinguard.core.climate.ZoneClimate.COMFORT_MIN -> Rgba(64, 120, 220)
+            t <= io.github.cabinguard.core.climate.ZoneClimate.COMFORT_MAX -> Rgba(38, 140, 128)
+            t <= 27.0 -> CAUT
+            else -> WARN
         }
 
         private fun seat(st: Seat, z0: Double, c: Rgba, person: PassengerView?, pc: Pt) {

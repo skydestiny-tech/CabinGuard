@@ -8,12 +8,12 @@ held|held until the critical phase ends|关键阶段结束后再推送
 held_count|%1$s non-safety alerts held until the critical phase ends|%1$s 条非安全提醒暂缓，关键阶段结束后推送
 act_away|Away from seat|离座
 act_eating|Eating|用餐
-act_laptop|On laptop|使用电脑
+act_laptop|On a laptop|用电脑
 act_phone|On phone|看手机
 act_reading|Reading|阅读
-act_resting|Resting|休息
+act_resting|Awake, resting|醒着休息
 act_sleeping|Sleeping|睡觉
-act_watching|Watching a film|看电影
+act_watching|Watching|看影视
 alert_assistance|Call button|呼唤铃
 alert_belts_open|Seat belts open|安全带未系
 alert_bin_open|Bin open|行李架未关
@@ -138,9 +138,8 @@ lav_occupied|Occupied|有人
 lav_still|No movement|无动静
 lav_vacant|Vacant|无人
 layer_activity|Activity|活动
-layer_belts|Belts|安全带
+layer_belts|Seat belts|安全带
 layer_exits|Exits|出口
-layer_heat|Device heat|设备温度
 left_coming_back|owner coming back|失主正在返回
 left_left|Still on board|仍在机上
 left_lost_found|Lost and found|失物招领
@@ -148,7 +147,6 @@ left_returned|Returned|已归还
 left_where|%1$s · owner %2$s|%1$s · 失主 %2$s
 legend_away|Empty or away|空座或离座
 legend_fastened|Fastened|已系
-legend_normal|Normal|正常
 legend_not_shared|Not shared|未共享
 legend_open|Open|未系
 log_title|Event log|事件日志
@@ -288,20 +286,20 @@ turb_secure_ahead|Secure before onset|颠簸前已固定
 turb_title|Turbulence|颠簸
 who_all_crew|All crew|全体乘务员
 who_flight_deck|Flight deck|驾驶舱
-zone_aft|Aft|后舱
-zone_forward|Forward|前舱
-zone_mid|Mid|中舱
+zone_aft|Aft|后部
+zone_forward|Forward|前部
+zone_mid|Mid, over wing|中部（机翼上方）
 zone_grid_note|Your seats: green fastened, amber open, grey empty.|本区座位：绿色已系，黄色未系，灰色空座。
 zone_seated|Seated|已就座
 zone_title|Zone %1$s · rows %2$s|%1$s 区 · 第 %2$s 排
 zones_reported|%1$s of 8 zones reported|8 个区已报告 %1$s 个
 twin_hint|Drag to turn, pinch or +/− to zoom, tap a seat for details. Alerts have a Show button that flies the camera there.|拖动旋转，双指或 +/− 缩放，点座位看详情。告警卡片上的“定位”会让镜头飞过去。
-view_orbit|Orbit|环绕
+view_orbit|3D|3D
 view_top|Top|俯视
 view_side|Side|侧视
 locate|Show|定位
 class_business|Business|公务舱
-class_premium|Premium economy|超级经济舱
+class_premium|Premium economy|高端经济舱
 class_economy|Economy|经济舱
 app_subtitle|Cabin safety platform|客舱安全平台
 aircraft_label|Aircraft|飞机
@@ -355,16 +353,16 @@ intro_t4_k|Evacuation|紧急撤离
 intro_t4_d|Fire on the right: balanced doors with live re-routing, against everyone running to the nearest door.|右侧起火：均衡分配舱门并实时改道，对比每人都跑向最近的舱门。
 intro_evac_value|%1$s vs %2$s|%1$s 对 %2$s
 twin_title|Cabin digital twin|客舱数字孪生
-twin_subtitle|312 seats, live · %1$s phones sharing|312 座，实时 · %1$s 部手机共享中
+twin_subtitle|A350-900, 312 seats, %1$s phones sharing, 8 lavatories, live|A350-900，312 个座位，%1$s 部手机共享，8 间洗手间，实时
 twin_show|Show|显示
 twin_people|People|乘客
 twin_spin|Auto-rotate|自动旋转
 tour_label|Guided demo|导览演示
 layer_phones|Phones|手机
-section_all|Whole cabin|整个客舱
-section_all_sub|312 seats · 4 cabins|312 座 · 4 个客舱
+section_all|Whole aircraft|全机
+section_all_sub|A350-900 · 312 seats · 4 cabins|A350-900 · 312 座 · 4 个客舱
 section_sub|%1$s seats · %2$s · rows %3$s–%4$s|%1$s 座 · %2$s · 第 %3$s–%4$s 排
-section_on_board|%1$s on board|在座 %1$s 人
+section_on_board|%1$s on board|机上 %1$s 人
 section_alerts|%1$s alerts|%1$s 条告警
 section_y1|Economy, forward|经济舱前段
 section_y2|Economy, aft|经济舱后段
@@ -386,17 +384,17 @@ legend_door|Door / exit|舱门 / 出口
 legend_cart|Service cart|服务餐车
 legend_crew|Crew: navy uniform, red scarf or tie (purser gold); floor ring = cyan working · green seated · amber standing in turbulence|乘务员：藏青色制服，红色丝巾或领带（乘务长为金色）；地面圆环 = 青色工作中 · 绿色已就座 · 琥珀色颠簸中站立
 kpi_sensors|Sensors online|在线传感器
-kpi_sensors_sub|of %1$s seats|共 %1$s 个座位
+kpi_sensors_sub|%2$s of %1$s seats|占 %1$s 个座位的 %2$s
 kpi_warnings|Open warnings|未处理的警告
 kpi_warnings_sub|immediate action|需立即处理
 kpi_cautions|Open cautions|未处理的注意
 kpi_cautions_sub|awareness, possible action|需留意，可能要处理
 kpi_lavs|Lavatories occupied|有人的洗手间
-kpi_lavs_locked|all locked|全部已锁门
-kpi_lavs_unlocked|%1$s not locked|%1$s 间未锁门
+kpi_lavs_locked|all occupied lavatories locked|所有有人的洗手间都已上锁
+kpi_lavs_unlocked|%1$s occupied but not locked|%1$s 间有人但未上锁
 kpi_ack|Mean time to acknowledge|平均确认时间
 kpi_ack_none|no acknowledgements yet|尚无确认记录
-kpi_ack_sub|over %1$s alerts|共 %1$s 条告警
+kpi_ack_sub|over %1$s acknowledged alerts|基于 %1$s 条已确认的告警
 activity_title|What passengers are doing|乘客在做什么
 activity_sub|worked out from seat signals, no cameras · the crew see the activity, never what is on a screen|根据座椅信号推断，无摄像头 · 乘务员只看到活动类型，绝看不到屏幕内容
 activity_sleeping|%1$s asleep|%1$s 人在睡觉
@@ -405,7 +403,7 @@ activity_recline|Seats|座椅
 activity_recline_v|%1$s reclined · %2$s trays down|%1$s 个靠背放倒 · %2$s 个小桌板放下
 activity_signals|Signals: entertainment screen on, off or playing · reading light · recline · tray table · laptop on the power socket · how still the seat is · the do-not-disturb button. Passengers can stop sharing in the app; recline and tray table are always shared for take-off and landing.|信号：娱乐屏幕开、关或播放中 · 阅读灯 · 靠背角度 · 小桌板 · 笔记本电脑使用电源插座 · 座椅有多安静 · 请勿打扰按钮。乘客可在应用中停止共享；起飞和着陆时，靠背和小桌板状态始终共享。
 table_cabin|Cabin|客舱
-table_on_board|On board|在座
+table_on_board|On board|机上
 table_other|Other|其他
 queue_title|Alert queue|告警队列
 queue_open|%1$s open|%1$s 条未处理
@@ -524,6 +522,45 @@ fap_night|Night|夜间
 fap_bright|Bright|明亮
 fap_crew|Cabin crew|客舱乘务员
 fap_crew_line|%1$s alerts · %2$s items checked|%1$s 条告警 · 已检查 %2$s 项设备
+climate_overview_sub|12 zone sensors and passenger phone barometers|12 个区域传感器和乘客手机气压计
+climate_rh_line|Humidity %1$s · no complaints|湿度 %1$s · 无投诉
+climate_cab_title|Cabin altitude · humidity|座舱高度 · 湿度
+climate_cab_line|%1$s phone barometers · humidity %2$s|%1$s 个手机气压计 · 湿度 %2$s
+sys_title|Aircraft systems|飞机系统
+sys_sub|Simulated; flight time is compressed for the demo|模拟；演示中飞行时间经过压缩
+sys_belt_line|10,000 ft: seat belts|10,000 英尺：系安全带
+sys_five_min|−5 min|−5 分钟
+sys_engines|Engines · Rolls-Royce Trent XWB|发动机 · 罗尔斯·罗伊斯 Trent XWB
+sys_engine_n1|Engine %1$s N1 (percent)|%1$s 号发动机 N1（百分比）
+sys_thrust|%1$s thrust · fans shown turning in the twin|%1$s推力 · 数字孪生中风扇在转动
+sys_reverse|Reverse thrust after touchdown|接地后反推
+sys_gear_nose|Nose|前起落架
+sys_gear_left|Left main|左主起落架
+sys_gear_right|Right main|右主起落架
+sys_gear_up|UP|收上
+sys_gear_down|DOWN|放下
+sys_gear_up_locked|Up and locked|收上锁定
+sys_gear_down_locked|Down and locked: three green|放下锁定：三个绿灯
+chk_title|Landing checks (active on descent)|着陆检查（下降时启用）
+chk_ready|Cabin ready for landing|客舱已做好着陆准备
+chk_belt_sign|Seat belt sign on|安全带指示灯亮
+chk_bins|Overhead bins latched (%1$s open)|行李架已锁好（%1$s 个未关）
+chk_upright|Seat backs upright, trays stowed (%1$s reclined, %2$s down)|靠背已调直，小桌板已收起（%1$s 个后躺，%2$s 个小桌板放下）
+chk_seated|Seated with belts fastened (%1$s open, %2$s not seated)|已就座并系好安全带（%1$s 个未系，%2$s 人不在座位）
+chk_lavs|Lavatories empty (radar, %1$s occupied)|洗手间无人（雷达，%1$s 间有人）
+chk_warnings|No open warnings|没有未处理的警告
+chk_service|Meal service finished|餐饮服务已结束
+chk_gear|Landing gear down|起落架已放下
+chk_ok|OK|正常
+chk_pending|PENDING|待完成
+layer_climate|Cabin climate|客舱环境
+layer_hygiene|Hygiene|卫生
+layer_items|Belongings|随身物品
+legend_cool|Below 21 °C|低于 21 °C
+legend_warm|Above 25 °C|高于 25 °C
+legend_unwell|Unwell|身体不适
+legend_contact|Contact seats|接触区座位
+legend_item_left|Item left behind|有遗留物品
 belts_on_short|Belts on|安全带灯亮
 belts_off_short|Belts off|安全带灯灭
 demo_pause_short|Pause|暂停
