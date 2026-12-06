@@ -6,10 +6,11 @@
     <title>CabinGuard</title>
     <link type="text/css" rel="stylesheet" href="styles.css">
     <script>
-        // The language picked with the app's English / 中文 button, otherwise the browser's own.
+        // The web demo opens in English; the app's English / 中文 button switches and remembers the choice.
         try {
-            var lang = localStorage.getItem('cabinguard-lang');
-            if (lang) {
+            var lang = 'en';
+            try { lang = localStorage.getItem('cabinguard-lang') || 'en'; } catch (e) {}
+            {
                 Object.defineProperty(navigator, 'language', { get: function () { return lang; } });
                 Object.defineProperty(navigator, 'languages', { get: function () { return [lang]; } });
                 document.documentElement.lang = lang;

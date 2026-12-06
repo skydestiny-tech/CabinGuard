@@ -20,7 +20,7 @@ shared**.
 ## Try it now: no install, no account, no API keys
 
 **Web demo: https://skydestiny-tech.github.io/CabinGuard/** (Chrome, Edge, Firefox, or Safari 18.2+; phones work
-too). Everything runs in the browser: there is no server, no sign-in and no third-party service. The header has an
+too). Everything runs in the browser: there is no server, no sign-in and no third-party service. It opens in English; the header has an
 **English / 中文** button.
 
 Prebuilt **Android APK** and **Windows installer / jar**: open the
@@ -178,8 +178,8 @@ motion, with no camera and no microphone. Sharing stops at the gate.
 
 ## Languages and font
 
-The UI follows the system language: English, or Chinese (`values-zh`); the web version also has an English / 中文
-button in the header. The browser has no Chinese font of its own, so the app bundles Noto Sans SC cut down to the
+The Android and desktop apps follow the system language: English, or Chinese (`values-zh`). The web version opens
+in English and has an English / 中文 button in the header. The browser has no Chinese font of its own, so the app bundles Noto Sans SC cut down to the
 792 characters it can show (about 320 KB per weight, `tools/subset_font.py`; SIL Open Font License, see `licenses/`).
 
 ## Project structure
