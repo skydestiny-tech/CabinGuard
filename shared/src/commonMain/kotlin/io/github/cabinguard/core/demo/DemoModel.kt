@@ -140,6 +140,8 @@ data class DemoSnapshot(
     val nowMs: Long,
     val phase: FlightPhase,
     val altitudeFt: Int,
+    /** The avionics' own values: vertical speed, engines, speeds, cabin pressure, gear. */
+    val flight: io.github.cabinguard.core.flight.FlightData = io.github.cabinguard.core.flight.FlightData.CRUISE,
     val beltSign: Boolean,
     val critical: Boolean,
     val chapter: Chapter,

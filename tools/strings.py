@@ -522,6 +522,17 @@ fap_night|Night|夜间
 fap_bright|Bright|明亮
 fap_crew|Cabin crew|客舱乘务员
 fap_crew_line|%1$s alerts · %2$s items checked|%1$s 条告警 · 已检查 %2$s 项设备
+vs_climbing|Climbing|爬升中
+vs_rate|%1$s ft/min|%1$s 英尺/分
+sys_vs|Vertical speed|垂直速度
+sys_gs|Ground speed|地速
+sys_kt|%1$s kt|%1$s 节
+sys_mach|Mach|马赫数
+sys_oat|Outside air|外部气温
+sys_cabin_alt|Cabin altitude|座舱高度
+sys_cabin_rate|Cabin rate|座舱高度变化
+sys_gear_transit|TRANSIT|收放中
+sys_gear_transit_sub|In transit|正在收放
 lav_door_side|Door %1$s %2$s|%1$s 门 %2$s
 chk_bins_ok|Overhead bins latched|行李架已锁好
 chk_upright_ok|Seat backs upright, trays stowed|靠背已调直，小桌板已收起
@@ -530,7 +541,7 @@ climate_rh_line|Humidity %1$s · no complaints|湿度 %1$s · 无投诉
 climate_cab_title|Cabin altitude · humidity|座舱高度 · 湿度
 climate_cab_line|%1$s phone barometers · humidity %2$s|%1$s 个手机气压计 · 湿度 %2$s
 sys_title|Aircraft systems|飞机系统
-sys_sub|Simulated; flight time is compressed for the demo|模拟；演示中飞行时间经过压缩
+sys_sub|Simulated avionics, values update live; flight time is compressed for the demo|模拟航电数据，数值实时变化；演示中飞行时间经过压缩
 sys_belt_line|10,000 ft: seat belts|10,000 英尺：系安全带
 sys_five_min|−5 min|−5 分钟
 sys_engines|Engines · Rolls-Royce Trent XWB|发动机 · 罗尔斯·罗伊斯 Trent XWB

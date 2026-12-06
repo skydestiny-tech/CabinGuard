@@ -52,6 +52,6 @@ object CabinClimate {
             val co2 = 520 + people * 4
             ZoneClimate(z, (temp * 10).roundToInt() / 10.0, humidity, co2, people)
         }
-        return CabinAir(zones, cabinAltitude(s.altitudeFt), s.passengers.count { it.sharing && !it.gone })
+        return CabinAir(zones, s.flight.cabinAltitudeFt.roundToInt(), s.passengers.count { it.sharing && !it.gone })
     }
 }

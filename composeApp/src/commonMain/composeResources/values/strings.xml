@@ -521,6 +521,17 @@
     <string name="fap_bright">Bright</string>
     <string name="fap_crew">Cabin crew</string>
     <string name="fap_crew_line">%1$s alerts · %2$s items checked</string>
+    <string name="vs_climbing">Climbing</string>
+    <string name="vs_rate">%1$s ft/min</string>
+    <string name="sys_vs">Vertical speed</string>
+    <string name="sys_gs">Ground speed</string>
+    <string name="sys_kt">%1$s kt</string>
+    <string name="sys_mach">Mach</string>
+    <string name="sys_oat">Outside air</string>
+    <string name="sys_cabin_alt">Cabin altitude</string>
+    <string name="sys_cabin_rate">Cabin rate</string>
+    <string name="sys_gear_transit">TRANSIT</string>
+    <string name="sys_gear_transit_sub">In transit</string>
     <string name="lav_door_side">Door %1$s %2$s</string>
     <string name="chk_bins_ok">Overhead bins latched</string>
     <string name="chk_upright_ok">Seat backs upright, trays stowed</string>
@@ -529,7 +540,7 @@
     <string name="climate_cab_title">Cabin altitude · humidity</string>
     <string name="climate_cab_line">%1$s phone barometers · humidity %2$s</string>
     <string name="sys_title">Aircraft systems</string>
-    <string name="sys_sub">Simulated; flight time is compressed for the demo</string>
+    <string name="sys_sub">Simulated avionics, values update live; flight time is compressed for the demo</string>
     <string name="sys_belt_line">10,000 ft: seat belts</string>
     <string name="sys_five_min">−5 min</string>
     <string name="sys_engines">Engines · Rolls-Royce Trent XWB</string>

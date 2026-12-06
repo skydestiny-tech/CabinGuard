@@ -48,6 +48,7 @@ import io.github.cabinguard.core.util.formatMinSec
 import io.github.cabinguard.core.util.stableHash
 import kotlin.math.abs
 import kotlin.math.max
+import kotlin.math.roundToInt
 import kotlin.math.min
 import kotlin.random.Random
 
@@ -115,6 +116,7 @@ class DemoFlight(private val seed: Int = 7) {
 
     private var phase = FlightPhase.CRUISE
     private var altitudeFt = 39_000.0
+    private val instruments = io.github.cabinguard.core.flight.FlightModel()
     private var manualSign = false
     private var caption = Caption(CaptionKey.NIGHT_CRUISE)
 
@@ -177,6 +179,7 @@ class DemoFlight(private val seed: Int = 7) {
         stepAccumMs = 0
         phase = FlightPhase.CRUISE
         altitudeFt = 39_000.0
+        instruments.reset()
         manualSign = false
         caption = Caption(CaptionKey.NIGHT_CRUISE, listOf("0"))
         val assists = listOf(Assist.WCHC, Assist.WCHS, Assist.BLND, Assist.DEAF, Assist.UMNR, Assist.INF)
@@ -509,6 +512,8 @@ class DemoFlight(private val seed: Int = 7) {
             FlightPhase.APPROACH -> max(0.0, 11_000 - (t - 152) * 420)
             else -> 0.0
         }
+        val rough = forecastLevel != null && nowMs in onsetMs..turbEndMs
+        instruments.step(t, STEP_MS / 1000.0, phase, altitudeFt, if (rough) 2 else 0)
         val sign = phase.beltSign || manualSign || evacRun != null
         if (sign && !wasSign) onSignOn()
         if (!sign && wasSign) onSignOff()
@@ -868,7 +873,8 @@ class DemoFlight(private val seed: Int = 7) {
         return DemoSnapshot(
             nowMs = nowMs,
             phase = phase,
-            altitudeFt = altitudeFt.toInt(),
+            altitudeFt = instruments.data.altitudeFt.roundToInt(),
+            flight = instruments.data,
             beltSign = beltSign,
             critical = uprightRequired || alerts.active.any { it.type == AlertType.TURBULENCE },
             chapter = chapter,

@@ -61,6 +61,10 @@ import io.github.cabinguard.core.sensing.Activity
 import io.github.cabinguard.core.sensing.TurbulenceLevel
 import io.github.cabinguard.core.twin.TwinView
 import io.github.cabinguard.core.util.formatDecimals
+import kotlin.math.roundToInt
+import kotlin.math.abs
+import io.github.cabinguard.core.flight.GearState
+import io.github.cabinguard.core.flight.FlightModel
 import io.github.cabinguard.core.util.formatMinSec
 import io.github.cabinguard.resources.*
 
@@ -380,28 +384,35 @@ private fun ZoneChips(snap: DemoSnapshot, narrow: Boolean, modifier: Modifier) {
     }
 }
 
-fun n1(p: FlightPhase): Double = when (p) {
-    FlightPhase.CRUISE -> 84.0
-    FlightPhase.DESCENT -> 32.0
-    FlightPhase.APPROACH -> 55.0
-    FlightPhase.LANDING -> 68.0
-    FlightPhase.TAXI_IN -> 22.0
-    FlightPhase.PARKED -> 0.0
-    FlightPhase.TAKEOFF_ROLL -> 96.0
-    FlightPhase.REJECTED_TAKEOFF -> 70.0
-    FlightPhase.STOPPED -> 20.0
+/** Level, climbing or descending from the avionics' vertical speed; on the ground once the wheels are down. */
+@Composable
+fun verticalText(snap: DemoSnapshot): String {
+    val vs = snap.flight.verticalSpeedFpm
+    return when {
+        !snap.phase.airborne -> s(Res.string.vs_ground)
+        FlightModel.isLevel(vs) -> s(Res.string.vs_level)
+        vs < 0 -> s(Res.string.vs_descending)
+        else -> s(Res.string.vs_climbing)
+    }
 }
 
+/** Vertical speed as the instruments show it: signed, rounded to 10 ft/min. */
 @Composable
-fun verticalText(p: FlightPhase): String = when (p) {
-    FlightPhase.CRUISE -> s(Res.string.vs_level)
-    FlightPhase.DESCENT, FlightPhase.APPROACH -> s(Res.string.vs_descending)
-    else -> s(Res.string.vs_ground)
+fun vsText(snap: DemoSnapshot): String {
+    val v = (snap.flight.verticalSpeedFpm / 10).roundToInt() * 10
+    return s(Res.string.vs_rate, (if (v > 0) "+" else if (v < 0) "−" else "") + thousands(abs(v)))
+}
+
+/** Gear as three lamps: green down, amber travelling, grey up. */
+fun gearLamps(g: GearState): Pair<String, Color> = when (g) {
+    GearState.DOWN -> "■■■" to CG.ok
+    GearState.TRANSIT -> "■■■" to CG.caut
+    GearState.UP -> "□□□" to CG.mute
 }
 
 @Composable
 private fun Hud(snap: DemoSnapshot, narrow: Boolean, modifier: Modifier) {
-    val gearDown = snap.phase !in listOf(FlightPhase.CRUISE, FlightPhase.DESCENT)
+    val (lamps, lampColor) = gearLamps(snap.flight.gear)
     Column(
         modifier.clip(RoundedCornerShape(8.dp)).background(Color(0xE60B1119)).border(1.dp, CG.line, RoundedCornerShape(8.dp)).padding(horizontal = 12.dp, vertical = 8.dp).width(if (narrow) 150.dp else 200.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -411,9 +422,9 @@ private fun Hud(snap: DemoSnapshot, narrow: Boolean, modifier: Modifier) {
             Text(thousands(snap.altitudeFt), color = CG.ink, fontSize = if (narrow) 18.sp else 24.sp, fontWeight = FontWeight.Bold)
             Text(s(Res.string.hud_ft), color = CG.mute, fontSize = 12.sp)
         }
-        HudRow(if (snap.altitudeFt >= 18_000) "FL${snap.altitudeFt / 100}" else "", verticalText(snap.phase))
-        HudRow(phaseText(snap.phase), s(Res.string.hud_gear) + " " + if (gearDown) "■■■" else "□□□", if (gearDown) CG.ok else CG.mute)
-        HudRow("N1", "${n1(snap.phase).formatDecimals(1)} • ${n1(snap.phase).formatDecimals(1)}")
+        HudRow(if (snap.altitudeFt >= 18_000) "FL${(snap.altitudeFt + 50) / 100}" else "", if (FlightModel.isLevel(snap.flight.verticalSpeedFpm) || !snap.phase.airborne) verticalText(snap) else vsText(snap))
+        HudRow(phaseText(snap.phase), s(Res.string.hud_gear) + " " + lamps, lampColor)
+        HudRow("N1", snap.flight.n1.joinToString(" • ") { it.formatDecimals(1) })
     }
 }
 
@@ -507,7 +518,7 @@ private fun KpiRow(state: DemoState) {
             2 -> Kpi(m, s(Res.string.kpi_cautions), "$cautions", s(Res.string.kpi_cautions_sub), if (cautions > 0) CG.caut else CG.ink)
             3 -> Kpi(m, s(Res.string.kpi_lavs), "$lavOcc / 8", if (unlocked > 0) s(Res.string.kpi_lavs_unlocked, unlocked.toString()) else s(Res.string.kpi_lavs_locked), CG.ink)
             4 -> Kpi(m, s(Res.string.kpi_ack), if (acked.isEmpty()) "–" else elapsed(acked.average().toLong()), if (acked.isEmpty()) s(Res.string.kpi_ack_none) else s(Res.string.kpi_ack_sub, acked.size.toString()), CG.ink)
-            else -> Kpi(m, s(Res.string.hud_altitude), thousands(snap.altitudeFt) + " " + s(Res.string.hud_ft), phaseText(snap.phase) + " · " + verticalText(snap.phase), CG.ink)
+            else -> Kpi(m, s(Res.string.hud_altitude), thousands(snap.altitudeFt) + " " + s(Res.string.hud_ft), phaseText(snap.phase) + " · " + verticalText(snap), CG.ink)
         }
     }
 }

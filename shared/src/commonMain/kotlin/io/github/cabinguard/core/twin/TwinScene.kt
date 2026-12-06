@@ -113,7 +113,7 @@ class TwinRenderer {
             if (s.altitudeFt < 2500) ground()
             airframe()
             cabin()
-            if (s.altitudeFt < 2500) gear()
+            if (s.flight.gear != io.github.cabinguard.core.flight.GearState.UP) gear()
             seats()
             lavatories()
             carts()
@@ -163,7 +163,8 @@ class TwinRenderer {
                 for (ex in listOf(18.2, 23.6)) pt.line((0..20).map { k -> val a = k / 20.0 * 2 * PI; p(ex, ey + cos(a) * 1.5, ez + sin(a) * 1.5) }, wire, 1f)
                 for (a in listOf(0.0, PI / 2, PI, PI * 1.5)) pt.line(listOf(p(18.2, ey + cos(a) * 1.5, ez + sin(a) * 1.5), p(23.6, ey + cos(a) * 1.3, ez + sin(a) * 1.3)), wire.alpha(0.25f), 1f)
                 // the fan, turning
-                val fan = (t * if (onGround && s.phase != FlightPhase.TAKEOFF_ROLL) 3.0 else 9.0)
+                // speed from that engine's N1 (engine 1 is the left one); stopped at the gate with the engines off
+                val fan = t * 9.0 * (s.flight.n1.getOrElse(if (side < 0) 0 else 1) { 84.0 } / 84.0)
                 for (b in 0 until 6) { val a = fan + b * PI / 3; pt.line(listOf(p(18.25, ey, ez), p(18.25, ey + cos(a) * 1.35, ez + sin(a) * 1.35)), wire.alpha(0.3f), 1f) }
                 pt.line(listOf(p(21.0, ey, ez + 1.4), p(23.5, side * 7.5, -1.6)), wire.alpha(0.3f), 1f)
             }
