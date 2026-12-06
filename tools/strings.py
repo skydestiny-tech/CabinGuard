@@ -229,7 +229,7 @@ report_nobody_unwell|Nobody reported feeling unwell.|没有乘客报告不适。
 report_nothing_left|Nothing left on board.|没有遗留物品。
 report_secure_took|Secure in %1$s|%1$s 完成
 report_sent|Sent|已发送
-report_title|Arrival report|落地报告
+report_title|Arrival report|到达交接单
 report_turb_line|%1$s s · peak %2$s g|%1$s 秒 · 峰值 %2$s g
 report_turb_secure|Secure %1$s before onset · carts %2$s / %3$s · crew seated %4$s|提前 %1$s 固定 · 餐车 %2$s / %3$s · 乘务员就座 %4$s
 report_turbulence|Turbulence|颠簸

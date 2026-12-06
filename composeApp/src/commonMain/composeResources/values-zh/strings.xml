@@ -228,7 +228,7 @@
     <string name="report_nothing_left">没有遗留物品。</string>
     <string name="report_secure_took">%1$s 完成</string>
     <string name="report_sent">已发送</string>
-    <string name="report_title">落地报告</string>
+    <string name="report_title">到达交接单</string>
     <string name="report_turb_line">%1$s 秒 · 峰值 %2$s g</string>
     <string name="report_turb_secure">提前 %1$s 固定 · 餐车 %2$s / %3$s · 乘务员就座 %4$s</string>
     <string name="report_turbulence">颠簸</string>
